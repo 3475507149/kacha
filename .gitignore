@@ -9,3 +9,6 @@ build/
 
 # 本地草稿
 *.tmp
+
+# 发版脚本（本地工具）
+publish*.js
