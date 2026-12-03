@@ -1287,6 +1287,8 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    invoke-static {p0}, Lcom/novagrab/ui/FbClean;->apply(Landroid/app/Activity;)V
+
     .line 110
     return-void
 .end method
