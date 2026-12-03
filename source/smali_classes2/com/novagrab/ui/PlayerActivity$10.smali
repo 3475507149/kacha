@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 260
+    .line 265
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPrepared(Landroid/media/MediaPlayer;)V
     .registers 5
 
-    .line 262
+    .line 267
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     const/4 v1, 0x1
@@ -46,7 +46,7 @@
     # setter for: Lcom/novagrab/ui/PlayerActivity;->prepared:Z
     invoke-static {v0, v1}, Lcom/novagrab/ui/PlayerActivity;->access$002(Lcom/novagrab/ui/PlayerActivity;Z)Z
 
-    .line 263
+    .line 268
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -56,7 +56,7 @@
     # setter for: Lcom/novagrab/ui/PlayerActivity;->preparedAt:J
     invoke-static {v0, v1, v2}, Lcom/novagrab/ui/PlayerActivity;->access$1302(Lcom/novagrab/ui/PlayerActivity;J)J
 
-    .line 264
+    .line 269
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -85,26 +85,26 @@
     # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$500(Ljava/lang/String;)V
 
-    .line 266
+    .line 271
     :try_start_2b
     invoke-virtual {p1}, Landroid/media/MediaPlayer;->start()V
     :try_end_2e
     .catchall {:try_start_2b .. :try_end_2e} :catchall_2f
 
-    .line 269
+    .line 274
     goto :goto_35
 
-    .line 267
+    .line 272
     :catchall_2f
     move-exception p1
 
-    .line 268
+    .line 273
     const-string v0, "fallback start \u5931\u8d25"
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->E(Ljava/lang/String;Ljava/lang/Throwable;)V
     invoke-static {v0, p1}, Lcom/novagrab/ui/PlayerActivity;->access$1500(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 270
+    .line 275
     :goto_35
     return-void
 .end method

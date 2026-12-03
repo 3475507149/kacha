@@ -17,6 +17,8 @@
 
 .field private static final REFERER:Ljava/lang/String; = "https://www.bilibili.com/"
 
+.field private static final START_TARGET:J = 0x200000L
+
 .field private static final UA:Ljava/lang/String; = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 .field private static final WATCHDOG_MS:I = 0x1f40
@@ -40,6 +42,12 @@
 .field private prepared:Z
 
 .field private preparedAt:J
+
+.field private spAt:J
+
+.field private spLoaded:J
+
+.field private speed:D
 
 .field private src:Lcom/novagrab/dl/HttpSource;
 
@@ -73,7 +81,12 @@
     .line 53
     iput-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->warn:Ljava/lang/String;
 
-    .line 62
+    .line 63
+    const-wide/16 v0, -0x1
+
+    iput-wide v0, p0, Lcom/novagrab/ui/PlayerActivity;->spLoaded:J
+
+    .line 67
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -84,14 +97,14 @@
 
     iput-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
 
-    .line 63
+    .line 68
     new-instance v0, Lcom/novagrab/ui/PlayerActivity$1;
 
     invoke-direct {v0, p0}, Lcom/novagrab/ui/PlayerActivity$1;-><init>(Lcom/novagrab/ui/PlayerActivity;)V
 
     iput-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->watchdog:Ljava/lang/Runnable;
 
-    .line 73
+    .line 78
     new-instance v0, Lcom/novagrab/ui/PlayerActivity$2;
 
     invoke-direct {v0, p0}, Lcom/novagrab/ui/PlayerActivity$2;-><init>(Lcom/novagrab/ui/PlayerActivity;)V
@@ -104,12 +117,12 @@
 .method private static E(Ljava/lang/String;Ljava/lang/Throwable;)V
     .registers 7
 
-    .line 412
+    .line 475
     const-string v0, "[P] "
 
     if-nez p1, :cond_1f
 
-    .line 413
+    .line 476
     :try_start_4
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -135,10 +148,10 @@
 
     invoke-static {p0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
 
-    .line 414
+    .line 477
     return-void
 
-    .line 416
+    .line 479
     :cond_1f
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -152,7 +165,7 @@
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 417
+    .line 480
     const-string v2, ": "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -165,12 +178,12 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 418
+    .line 481
     invoke-virtual {p1}, Ljava/lang/Throwable;->getStackTrace()[Ljava/lang/StackTraceElement;
 
     move-result-object p1
 
-    .line 419
+    .line 482
     const/4 v2, 0x0
 
     :goto_3e
@@ -182,7 +195,7 @@
 
     if-ge v2, v3, :cond_56
 
-    .line 420
+    .line 483
     const-string v3, " | "
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -197,12 +210,12 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 419
+    .line 482
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_3e
 
-    .line 422
+    .line 485
     :cond_56
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -234,14 +247,14 @@
     :try_end_74
     .catchall {:try_start_4 .. :try_end_74} :catchall_75
 
-    .line 424
+    .line 487
     goto :goto_76
 
-    .line 423
+    .line 486
     :catchall_75
     move-exception p0
 
-    .line 425
+    .line 488
     :goto_76
     return-void
 .end method
@@ -249,7 +262,7 @@
 .method private static L(Ljava/lang/String;)V
     .registers 3
 
-    .line 405
+    .line 468
     :try_start_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -273,14 +286,14 @@
     :try_end_16
     .catchall {:try_start_0 .. :try_end_16} :catchall_17
 
-    .line 407
+    .line 470
     goto :goto_18
 
-    .line 406
+    .line 469
     :catchall_17
     move-exception p0
 
-    .line 408
+    .line 471
     :goto_18
     return-void
 .end method
@@ -463,7 +476,7 @@
 .method private fail(ZII)V
     .registers 6
 
-    .line 234
+    .line 239
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
     const/4 v1, 0x1
@@ -477,20 +490,20 @@
     :cond_7
     const/4 v0, 0x0
 
-    .line 235
+    .line 240
     :goto_8
     invoke-direct {p0}, Lcom/novagrab/ui/PlayerActivity;->teardown()V
 
-    .line 236
+    .line 241
     if-nez v0, :cond_11
 
-    .line 237
+    .line 242
     invoke-direct {p0, p2, p3}, Lcom/novagrab/ui/PlayerActivity;->showError(II)V
 
-    .line 238
+    .line 243
     return-void
 
-    .line 240
+    .line 245
     :cond_11
     if-eqz p1, :cond_37
 
@@ -500,12 +513,12 @@
 
     if-ge p1, p2, :cond_37
 
-    .line 242
+    .line 247
     add-int/2addr p1, v1
 
     iput p1, p0, Lcom/novagrab/ui/PlayerActivity;->mdTries:I
 
-    .line 243
+    .line 248
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -528,17 +541,17 @@
 
     invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 244
+    .line 249
     invoke-direct {p0}, Lcom/novagrab/ui/PlayerActivity;->startPlayback()V
 
-    .line 245
+    .line 250
     return-void
 
-    .line 247
+    .line 252
     :cond_37
     invoke-direct {p0}, Lcom/novagrab/ui/PlayerActivity;->startFallback()V
 
-    .line 248
+    .line 253
     return-void
 .end method
 
@@ -554,33 +567,33 @@
         }
     .end annotation
 
-    .line 159
+    .line 164
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 160
+    .line 165
     const-string v1, "User-Agent"
 
     const-string v2, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
     invoke-virtual {v0, v1, v2}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 161
+    .line 166
     const-string v1, "Referer"
 
     const-string v2, "https://www.bilibili.com/"
 
     invoke-virtual {v0, v1, v2}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 162
+    .line 167
     return-object v0
 .end method
 
 .method private static host(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 395
+    .line 458
     :try_start_0
     const-string v0, "://"
 
@@ -588,7 +601,7 @@
 
     move-result v0
 
-    .line 396
+    .line 459
     const/4 v1, 0x0
 
     if-gez v0, :cond_b
@@ -607,7 +620,7 @@
 
     move-result v0
 
-    .line 397
+    .line 460
     if-gez v0, :cond_16
 
     goto :goto_1a
@@ -622,11 +635,11 @@
     :goto_1a
     return-object p0
 
-    .line 398
+    .line 461
     :catchall_1b
     move-exception p0
 
-    .line 399
+    .line 462
     const-string p0, "?"
 
     return-object p0
@@ -635,14 +648,14 @@
 .method private static mb(J)Ljava/lang/String;
     .registers 5
 
-    .line 361
+    .line 424
     const-wide/32 v0, 0x100000
 
     cmp-long v0, p0, v0
 
     if-gez v0, :cond_1e
 
-    .line 362
+    .line 425
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -667,7 +680,7 @@
 
     return-object p0
 
-    .line 364
+    .line 427
     :cond_1e
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -694,10 +707,72 @@
     return-object p0
 .end method
 
+.method private static rate(D)Ljava/lang/String;
+    .registers 5
+
+    .line 417
+    const-wide/high16 v0, 0x4130000000000000L    # 1048576.0
+
+    cmpl-double v2, p0, v0
+
+    if-ltz v2, :cond_18
+
+    .line 418
+    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    div-double/2addr p0, v0
+
+    invoke-static {p0, p1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object p0
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    const-string p1, "%.1f MB/s"
+
+    invoke-static {v2, p1, p0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 420
+    :cond_18
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-wide/high16 v1, 0x4090000000000000L    # 1024.0
+
+    div-double/2addr p0, v1
+
+    invoke-static {p0, p1}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide p0
+
+    invoke-virtual {v0, p0, p1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string p1, " KB/s"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method private reads()I
     .registers 2
 
-    .line 251
+    .line 256
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
     if-nez v0, :cond_6
@@ -716,12 +791,14 @@
 .end method
 
 .method private refreshBanner()V
-    .registers 8
+    .registers 12
 
-    .line 327
+    .line 332
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
-    const-wide/16 v1, 0x0
+    const-wide/16 v1, 0x3e8
+
+    const-wide/16 v3, 0x0
 
     if-eqz v0, :cond_46
 
@@ -729,60 +806,58 @@
 
     if-nez v0, :cond_46
 
-    .line 328
+    .line 333
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v3
+    move-result-wide v5
 
-    iget-wide v5, p0, Lcom/novagrab/ui/PlayerActivity;->fallbackAt:J
+    iget-wide v7, p0, Lcom/novagrab/ui/PlayerActivity;->fallbackAt:J
 
-    sub-long/2addr v3, v5
+    sub-long/2addr v5, v7
 
-    const-wide/16 v5, 0x3e8
+    div-long/2addr v5, v1
 
-    div-long/2addr v3, v5
-
-    .line 329
-    cmp-long v0, v3, v1
+    .line 334
+    cmp-long v0, v5, v3
 
     if-lez v0, :cond_46
 
-    const-wide/16 v5, 0x3
+    const-wide/16 v7, 0x3
 
-    rem-long v5, v3, v5
+    rem-long v7, v5, v7
 
-    cmp-long v0, v5, v1
+    cmp-long v0, v7, v3
 
     if-nez v0, :cond_46
 
-    .line 330
+    .line 335
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "fallback \u672a\u5c31\u7eea "
+    const-string v7, "fallback \u672a\u5c31\u7eea "
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v5, "s playing="
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    iget-object v5, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
-    move-result-object v0
+    invoke-virtual {v5}, Landroid/widget/VideoView;->isPlaying()Z
 
-    const-string v3, "s playing="
+    move-result v5
 
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v3, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
-
-    invoke-virtual {v3}, Landroid/widget/VideoView;->isPlaying()Z
-
-    move-result v3
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -792,70 +867,60 @@
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 333
+    .line 338
     :cond_46
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->banner:Landroid/widget/TextView;
 
     if-nez v0, :cond_4b
 
-    .line 334
+    .line 339
     return-void
 
-    .line 337
-    :cond_4b
-    iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
-
-    if-eqz v0, :cond_59
-
-    .line 338
-    iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
-
-    if-eqz v0, :cond_56
-
-    const-string v0, "\u8fb9\u4e0b\u8fb9\u64ad"
-
-    goto :goto_a9
-
-    :cond_56
-    const-string v0, "\u7f13\u51b2\u4e2d\u2026"
-
-    goto :goto_a9
-
-    .line 339
-    :cond_59
-    iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
-
-    if-eqz v0, :cond_a7
-
-    .line 340
-    invoke-virtual {v0}, Lcom/novagrab/dl/HttpSource;->loaded()J
-
-    move-result-wide v3
-
     .line 341
-    iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
-
-    invoke-virtual {v0}, Lcom/novagrab/dl/HttpSource;->knownSize()J
+    :cond_4b
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v5
 
-    .line 342
-    cmp-long v0, v5, v1
+    .line 343
+    iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
+
+    const-string v7, "\n"
+
+    const-string v8, " / "
+
+    if-eqz v0, :cond_95
+
+    .line 344
+    iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
+
+    if-nez v0, :cond_91
+
+    iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
+
+    if-nez v0, :cond_60
+
+    goto :goto_91
+
+    .line 347
+    :cond_60
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "\u8fb9\u4e0b\u8fb9\u64ad \u00b7 \u5df2\u53d6 "
 
-    if-lez v0, :cond_91
-
-    .line 343
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-static {v3, v4}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
+    iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
+
+    invoke-virtual {v1}, Lcom/novagrab/dl/HttpSource;->loaded()J
+
+    move-result-wide v1
+
+    invoke-static {v1, v2}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
 
     move-result-object v1
 
@@ -863,13 +928,17 @@
 
     move-result-object v0
 
-    const-string v1, " / "
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-static {v5, v6}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
+    iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
+
+    invoke-virtual {v1}, Lcom/novagrab/dl/HttpSource;->knownSize()J
+
+    move-result-wide v1
+
+    invoke-static {v1, v2}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
 
     move-result-object v1
 
@@ -881,21 +950,47 @@
 
     move-result-object v0
 
-    goto :goto_a6
+    goto/16 :goto_148
 
     .line 345
     :cond_91
+    :goto_91
+    const-string v0, "\u8fb9\u4e0b\u8fb9\u64ad"
+
+    goto/16 :goto_148
+
+    .line 349
+    :cond_95
+    iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
+
+    if-eqz v0, :cond_bd
+
+    .line 350
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u7f13\u51b2\u4e2d\u2026 \u5df2\u7b49 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-wide v3, p0, Lcom/novagrab/ui/PlayerActivity;->fallbackAt:J
+
+    sub-long v3, v5, v3
+
+    div-long/2addr v3, v1
+
+    invoke-static {v3, v4}, Lcom/novagrab/ui/PlayerActivity;->secs(J)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-static {v3, v4}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
-
-    move-result-object v1
+    const-string v1, "\n\u7cfb\u7edf\u64ad\u653e\u5668\u6b63\u5728\u53d6\u6d41"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -905,21 +1000,161 @@
 
     move-result-object v0
 
-    .line 347
-    :goto_a6
-    goto :goto_a9
+    goto/16 :goto_148
 
-    .line 348
-    :cond_a7
-    const-string v0, "\u6b63\u5728\u8fde\u63a5\u2026"
+    .line 352
+    :cond_bd
+    iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
-    .line 350
-    :goto_a9
+    if-nez v0, :cond_c5
+
+    .line 353
+    const-string v0, "\u6b63\u5728\u8fde\u63a5\u2026\n\u5148\u8fde\u4e0a B \u7ad9 CDN"
+
+    goto/16 :goto_148
+
+    .line 355
+    :cond_c5
+    invoke-virtual {v0}, Lcom/novagrab/dl/HttpSource;->loaded()J
+
+    move-result-wide v0
+
+    .line 356
+    iget-object v2, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
+
+    invoke-virtual {v2}, Lcom/novagrab/dl/HttpSource;->knownSize()J
+
+    move-result-wide v9
+
+    .line 357
+    invoke-direct {p0, v0, v1, v5, v6}, Lcom/novagrab/ui/PlayerActivity;->sampleSpeed(JJ)V
+
+    .line 358
+    cmp-long v2, v9, v3
+
+    const-string v3, "\u5df2\u53d6 "
+
+    if-lez v2, :cond_f2
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-static {v0, v1}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-static {v9, v10}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    goto :goto_ff
+
+    :cond_f2
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-static {v0, v1}, Lcom/novagrab/ui/PlayerActivity;->mb(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    :goto_ff
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 359
+    iget-wide v3, p0, Lcom/novagrab/ui/PlayerActivity;->speed:D
+
+    const-wide v8, 0x40dd4c0000000000L    # 30000.0
+
+    cmpl-double v3, v3, v8
+
+    if-ltz v3, :cond_12f
+
+    .line 360
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " \u00b7 "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-wide v3, p0, Lcom/novagrab/ui/PlayerActivity;->speed:D
+
+    invoke-static {v3, v4}, Lcom/novagrab/ui/PlayerActivity;->rate(D)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 362
+    :cond_12f
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-direct {p0, v0, v1}, Lcom/novagrab/ui/PlayerActivity;->startEta(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 364
+    :goto_148
     iget-boolean v1, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
     const/4 v2, 0x0
 
-    if-eqz v1, :cond_c5
+    if-eqz v1, :cond_160
 
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->warn:Ljava/lang/String;
 
@@ -927,46 +1162,41 @@
 
     move-result v1
 
-    if-nez v1, :cond_c5
+    if-nez v1, :cond_160
 
-    .line 351
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    iget-wide v3, p0, Lcom/novagrab/ui/PlayerActivity;->preparedAt:J
 
-    move-result-wide v3
+    sub-long/2addr v5, v3
 
-    iget-wide v5, p0, Lcom/novagrab/ui/PlayerActivity;->preparedAt:J
+    const-wide/16 v3, 0x1388
 
-    sub-long/2addr v3, v5
+    cmp-long v1, v5, v3
 
-    const-wide/16 v5, 0x1388
-
-    cmp-long v1, v3, v5
-
-    if-lez v1, :cond_c5
+    if-lez v1, :cond_160
 
     const/4 v1, 0x1
 
-    goto :goto_c6
+    goto :goto_161
 
-    :cond_c5
+    :cond_160
     move v1, v2
 
-    .line 352
-    :goto_c6
-    if-eqz v1, :cond_d0
+    .line 366
+    :goto_161
+    if-eqz v1, :cond_16b
 
-    .line 353
+    .line 367
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->banner:Landroid/widget/TextView;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 354
+    .line 368
     return-void
 
-    .line 356
-    :cond_d0
+    .line 370
+    :cond_16b
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->banner:Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/novagrab/ui/PlayerActivity;->warn:Ljava/lang/String;
@@ -975,11 +1205,11 @@
 
     move-result v3
 
-    if-nez v3, :cond_db
+    if-nez v3, :cond_176
 
-    goto :goto_f4
+    goto :goto_18d
 
-    :cond_db
+    :cond_176
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -990,9 +1220,7 @@
 
     move-result-object v3
 
-    const-string v4, "\n"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
@@ -1004,22 +1232,22 @@
 
     move-result-object v0
 
-    :goto_f4
+    :goto_18d
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 357
+    .line 371
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->banner:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 358
+    .line 372
     return-void
 .end method
 
 .method private safeDur(Landroid/media/MediaPlayer;)Ljava/lang/String;
     .registers 2
 
-    .line 369
+    .line 432
     :try_start_0
     invoke-virtual {p1}, Landroid/media/MediaPlayer;->getDuration()I
 
@@ -1033,20 +1261,181 @@
 
     return-object p1
 
-    .line 370
+    .line 433
     :catchall_9
     move-exception p1
 
-    .line 371
+    .line 434
     const-string p1, "?"
 
     return-object p1
 .end method
 
+.method private sampleSpeed(JJ)V
+    .registers 11
+
+    .line 375
+    iget-wide v0, p0, Lcom/novagrab/ui/PlayerActivity;->spLoaded:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v2, v0, v2
+
+    if-gez v2, :cond_d
+
+    .line 376
+    iput-wide p1, p0, Lcom/novagrab/ui/PlayerActivity;->spLoaded:J
+
+    .line 377
+    iput-wide p3, p0, Lcom/novagrab/ui/PlayerActivity;->spAt:J
+
+    .line 378
+    return-void
+
+    .line 380
+    :cond_d
+    iget-wide v2, p0, Lcom/novagrab/ui/PlayerActivity;->spAt:J
+
+    sub-long v2, p3, v2
+
+    .line 381
+    const-wide/16 v4, 0x190
+
+    cmp-long v4, v2, v4
+
+    if-gez v4, :cond_18
+
+    .line 382
+    return-void
+
+    .line 384
+    :cond_18
+    sub-long v0, p1, v0
+
+    long-to-double v0, v0
+
+    const-wide v4, 0x408f400000000000L    # 1000.0
+
+    mul-double/2addr v0, v4
+
+    long-to-double v2, v2
+
+    div-double/2addr v0, v2
+
+    .line 385
+    const-wide/16 v2, 0x0
+
+    cmpg-double v4, v0, v2
+
+    if-gez v4, :cond_2a
+
+    .line 386
+    move-wide v0, v2
+
+    .line 388
+    :cond_2a
+    iget-wide v4, p0, Lcom/novagrab/ui/PlayerActivity;->speed:D
+
+    cmpg-double v2, v4, v2
+
+    if-gtz v2, :cond_31
+
+    goto :goto_3e
+
+    :cond_31
+    const-wide v2, 0x3fe3333333333333L    # 0.6
+
+    mul-double/2addr v4, v2
+
+    const-wide v2, 0x3fd999999999999aL    # 0.4
+
+    mul-double/2addr v0, v2
+
+    add-double/2addr v0, v4
+
+    :goto_3e
+    iput-wide v0, p0, Lcom/novagrab/ui/PlayerActivity;->speed:D
+
+    .line 389
+    iput-wide p1, p0, Lcom/novagrab/ui/PlayerActivity;->spLoaded:J
+
+    .line 390
+    iput-wide p3, p0, Lcom/novagrab/ui/PlayerActivity;->spAt:J
+
+    .line 391
+    return-void
+.end method
+
+.method private static secs(J)Ljava/lang/String;
+    .registers 8
+
+    .line 410
+    const-wide/16 v0, 0x3c
+
+    cmp-long v2, p0, v0
+
+    const-string v3, " \u79d2"
+
+    if-ltz v2, :cond_27
+
+    .line 411
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    div-long v4, p0, v0
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v4, " \u5206 "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    rem-long/2addr p0, v0
+
+    invoke-virtual {v2, p0, p1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 413
+    :cond_27
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p0, p1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method private showError(II)V
     .registers 6
 
-    .line 376
+    .line 439
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1077,12 +1466,12 @@
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 377
+    .line 440
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 378
+    .line 441
     const-string v1, "\u64ad\u4e0d\u4e86\u8fd9\u4e00\u6863"
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
@@ -1123,7 +1512,7 @@
 
     move-result-object p1
 
-    .line 379
+    .line 442
     invoke-virtual {v0, p1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
@@ -1134,48 +1523,136 @@
 
     check-cast v0, Landroid/content/DialogInterface$OnClickListener;
 
-    .line 382
+    .line 445
     const-string v0, "\u77e5\u9053\u4e86"
 
     invoke-virtual {p1, v0, p2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 383
+    .line 446
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 384
+    .line 447
     return-void
+.end method
+
+.method private startEta(J)Ljava/lang/String;
+    .registers 9
+
+    .line 395
+    const-wide/32 v0, 0x200000
+
+    cmp-long v2, p1, v0
+
+    if-ltz v2, :cond_a
+
+    .line 396
+    const-string p1, "\u6570\u636e\u591f\u4e86\uff0c\u6b63\u5728\u89e3\u7801\u2026"
+
+    return-object p1
+
+    .line 398
+    :cond_a
+    iget-wide v2, p0, Lcom/novagrab/ui/PlayerActivity;->speed:D
+
+    const-wide v4, 0x40dd4c0000000000L    # 30000.0
+
+    cmpg-double v4, v2, v4
+
+    if-gez v4, :cond_18
+
+    .line 399
+    const-string p1, "\u6b63\u5728\u7f13\u51b2\u2026"
+
+    return-object p1
+
+    .line 401
+    :cond_18
+    sub-long/2addr v0, p1
+
+    .line 402
+    long-to-double p1, v0
+
+    div-double/2addr p1, v2
+
+    invoke-static {p1, p2}, Ljava/lang/Math;->ceil(D)D
+
+    move-result-wide p1
+
+    double-to-long p1, p1
+
+    .line 403
+    const-wide/16 v0, 0x1
+
+    cmp-long v2, p1, v0
+
+    if-gez v2, :cond_27
+
+    .line 404
+    move-wide p1, v0
+
+    .line 406
+    :cond_27
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u9884\u8ba1 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {p1, p2}, Lcom/novagrab/ui/PlayerActivity;->secs(J)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string p2, "\u540e\u5f00\u64ad"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    return-object p1
 .end method
 
 .method private startFallback()V
     .registers 4
 
-    .line 256
+    .line 261
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
-    .line 257
+    .line 262
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallbackAt:J
 
-    .line 258
+    .line 263
     const-string v0, "fallback: setVideoURI"
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 259
+    .line 264
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
 
     invoke-virtual {v0, v1}, Landroid/widget/VideoView;->setMediaController(Landroid/widget/MediaController;)V
 
-    .line 260
+    .line 265
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$10;
@@ -1184,7 +1661,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/VideoView;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
 
-    .line 272
+    .line 277
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$11;
@@ -1193,7 +1670,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/VideoView;->setOnInfoListener(Landroid/media/MediaPlayer$OnInfoListener;)V
 
-    .line 281
+    .line 286
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$12;
@@ -1202,7 +1679,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/VideoView;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
 
-    .line 288
+    .line 293
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$13;
@@ -1211,7 +1688,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/VideoView;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
 
-    .line 296
+    .line 301
     :try_start_3d
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
@@ -1227,31 +1704,31 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/VideoView;->setVideoURI(Landroid/net/Uri;Ljava/util/Map;)V
 
-    .line 297
+    .line 302
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     invoke-virtual {v0}, Landroid/widget/VideoView;->requestFocus()Z
     :try_end_51
     .catchall {:try_start_3d .. :try_end_51} :catchall_52
 
-    .line 301
+    .line 306
     goto :goto_5c
 
-    .line 298
+    .line 303
     :catchall_52
     move-exception v0
 
-    .line 299
+    .line 304
     const-string v1, "setVideoURI \u5931\u8d25"
 
     invoke-static {v1, v0}, Lcom/novagrab/ui/PlayerActivity;->E(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 300
+    .line 305
     const/4 v0, 0x0
 
     invoke-direct {p0, v0, v0}, Lcom/novagrab/ui/PlayerActivity;->showError(II)V
 
-    .line 302
+    .line 307
     :goto_5c
     return-void
 .end method
@@ -1259,7 +1736,7 @@
 .method private startPlayback()V
     .registers 5
 
-    .line 166
+    .line 171
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->surfaceOk:Z
 
     if-eqz v0, :cond_c0
@@ -1274,20 +1751,20 @@
 
     goto/16 :goto_c0
 
-    .line 169
+    .line 174
     :cond_e
     const-string v0, "startPlayback"
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 170
+    .line 175
     new-instance v0, Landroid/media/MediaPlayer;
 
     invoke-direct {v0}, Landroid/media/MediaPlayer;-><init>()V
 
     iput-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
-    .line 172
+    .line 177
     :try_start_1a
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->url:Ljava/lang/String;
 
@@ -1314,7 +1791,7 @@
 
     goto :goto_47
 
-    .line 176
+    .line 181
     :cond_2f
     new-instance v0, Lcom/novagrab/dl/HttpSource;
 
@@ -1328,19 +1805,19 @@
 
     iput-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
-    .line 177
+    .line 182
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v1, v0}, Landroid/media/MediaPlayer;->setDataSource(Landroid/media/MediaDataSource;)V
 
-    .line 178
+    .line 183
     const-string v0, "setDataSource(HttpSource) ok"
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
     goto :goto_66
 
-    .line 173
+    .line 178
     :cond_47
     :goto_47
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
@@ -1371,12 +1848,12 @@
     :goto_5e
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setDataSource(Ljava/lang/String;)V
 
-    .line 174
+    .line 179
     const-string v0, "local file"
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 180
+    .line 185
     :goto_66
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
@@ -1388,7 +1865,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setDisplay(Landroid/view/SurfaceHolder;)V
 
-    .line 181
+    .line 186
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$6;
@@ -1397,7 +1874,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
 
-    .line 198
+    .line 203
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$7;
@@ -1406,7 +1883,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnInfoListener(Landroid/media/MediaPlayer$OnInfoListener;)V
 
-    .line 207
+    .line 212
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$8;
@@ -1415,7 +1892,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
 
-    .line 214
+    .line 219
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/novagrab/ui/PlayerActivity$9;
@@ -1424,24 +1901,24 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
 
-    .line 223
+    .line 228
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepareAsync()V
 
-    .line 224
+    .line 229
     const-string v0, "prepareAsync"
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 225
+    .line 230
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->watchdog:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 226
+    .line 231
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->watchdog:Ljava/lang/Runnable;
@@ -1452,30 +1929,30 @@
     :try_end_b3
     .catchall {:try_start_26 .. :try_end_b3} :catchall_b4
 
-    .line 230
+    .line 235
     goto :goto_bf
 
-    .line 227
+    .line 232
     :catchall_b4
     move-exception v0
 
-    .line 228
+    .line 233
     const-string v1, "startPlayback \u5931\u8d25"
 
     invoke-static {v1, v0}, Lcom/novagrab/ui/PlayerActivity;->E(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 229
+    .line 234
     const/4 v0, 0x1
 
     const/4 v1, 0x0
 
     invoke-direct {p0, v0, v1, v1}, Lcom/novagrab/ui/PlayerActivity;->fail(ZII)V
 
-    .line 231
+    .line 236
     :goto_bf
     return-void
 
-    .line 167
+    .line 172
     :cond_c0
     :goto_c0
     return-void
@@ -1484,27 +1961,27 @@
 .method private teardown()V
     .registers 3
 
-    .line 305
+    .line 310
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_13
 
-    .line 307
+    .line 312
     :try_start_5
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->reset()V
     :try_end_8
     .catchall {:try_start_5 .. :try_end_8} :catchall_9
 
-    .line 309
+    .line 314
     goto :goto_a
 
-    .line 308
+    .line 313
     :catchall_9
     move-exception v0
 
-    .line 311
+    .line 316
     :goto_a
     :try_start_a
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
@@ -1513,54 +1990,54 @@
     :try_end_f
     .catchall {:try_start_a .. :try_end_f} :catchall_10
 
-    .line 313
+    .line 318
     goto :goto_11
 
-    .line 312
+    .line 317
     :catchall_10
     move-exception v0
 
-    .line 314
+    .line 319
     :goto_11
     iput-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
-    .line 316
+    .line 321
     :cond_13
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
     if-eqz v0, :cond_1e
 
-    .line 318
+    .line 323
     :try_start_17
     invoke-virtual {v0}, Lcom/novagrab/dl/HttpSource;->close()V
     :try_end_1a
     .catchall {:try_start_17 .. :try_end_1a} :catchall_1b
 
-    .line 320
+    .line 325
     goto :goto_1c
 
-    .line 319
+    .line 324
     :catchall_1b
     move-exception v0
 
-    .line 321
+    .line 326
     :goto_1c
     iput-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
-    .line 323
+    .line 328
     :cond_1e
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
-    .line 324
+    .line 329
     return-void
 .end method
 
 .method private toast(Ljava/lang/String;)V
     .registers 3
 
-    .line 388
+    .line 451
     const/4 v0, 0x0
 
     :try_start_1
@@ -1572,14 +2049,14 @@
     :try_end_8
     .catchall {:try_start_1 .. :try_end_8} :catchall_9
 
-    .line 390
+    .line 453
     goto :goto_a
 
-    .line 389
+    .line 452
     :catchall_9
     move-exception p1
 
-    .line 391
+    .line 454
     :goto_a
     return-void
 .end method
@@ -1589,7 +2066,7 @@
 .method public canPause()Z
     .registers 2
 
-    .line 537
+    .line 600
     const/4 v0, 0x1
 
     return v0
@@ -1598,7 +2075,7 @@
 .method public canSeekBackward()Z
     .registers 2
 
-    .line 541
+    .line 604
     const/4 v0, 0x1
 
     return v0
@@ -1607,7 +2084,7 @@
 .method public canSeekForward()Z
     .registers 2
 
-    .line 545
+    .line 608
     const/4 v0, 0x1
 
     return v0
@@ -1616,12 +2093,12 @@
 .method public getAudioSessionId()I
     .registers 2
 
-    .line 549
+    .line 612
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     if-eqz v0, :cond_a
 
-    .line 551
+    .line 614
     :try_start_4
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->getAudioSessionId()I
 
@@ -1631,11 +2108,11 @@
 
     return v0
 
-    .line 552
+    .line 615
     :catchall_9
     move-exception v0
 
-    .line 555
+    .line 618
     :cond_a
     const/4 v0, 0x0
 
@@ -1645,14 +2122,14 @@
 .method public getBufferPercentage()I
     .registers 7
 
-    .line 521
+    .line 584
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_10
 
-    .line 522
+    .line 585
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
     if-eqz v0, :cond_f
@@ -1666,7 +2143,7 @@
     :cond_f
     return v1
 
-    .line 524
+    .line 587
     :cond_10
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
@@ -1678,23 +2155,23 @@
 
     goto :goto_35
 
-    .line 527
+    .line 590
     :cond_19
     invoke-virtual {v0}, Lcom/novagrab/dl/HttpSource;->knownSize()J
 
     move-result-wide v2
 
-    .line 528
+    .line 591
     const-wide/16 v4, 0x0
 
     cmp-long v0, v2, v4
 
     if-gtz v0, :cond_24
 
-    .line 529
+    .line 592
     return v1
 
-    .line 531
+    .line 594
     :cond_24
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
@@ -1702,7 +2179,7 @@
 
     move-result-wide v0
 
-    .line 532
+    .line 595
     const-wide/16 v4, 0x64
 
     mul-long/2addr v0, v4
@@ -1711,7 +2188,7 @@
 
     long-to-int v0, v0
 
-    .line 533
+    .line 596
     const/16 v1, 0x64
 
     if-le v0, v1, :cond_34
@@ -1721,7 +2198,7 @@
     :cond_34
     return v0
 
-    .line 525
+    .line 588
     :cond_35
     :goto_35
     return v1
@@ -1730,14 +2207,14 @@
 .method public getCurrentPosition()I
     .registers 4
 
-    .line 488
+    .line 551
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_10
 
-    .line 489
+    .line 552
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
     if-eqz v0, :cond_f
@@ -1751,7 +2228,7 @@
     :cond_f
     return v1
 
-    .line 491
+    .line 554
     :cond_10
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
@@ -1772,14 +2249,14 @@
 .method public getDuration()I
     .registers 4
 
-    .line 481
+    .line 544
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_10
 
-    .line 482
+    .line 545
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
     if-eqz v0, :cond_f
@@ -1793,7 +2270,7 @@
     :cond_f
     return v1
 
-    .line 484
+    .line 547
     :cond_10
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
@@ -1814,7 +2291,7 @@
 .method public isPlaying()Z
     .registers 5
 
-    .line 510
+    .line 573
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     const/4 v1, 0x1
@@ -1823,7 +2300,7 @@
 
     if-eqz v0, :cond_15
 
-    .line 511
+    .line 574
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
     if-eqz v0, :cond_13
@@ -1844,7 +2321,7 @@
     :goto_14
     return v1
 
-    .line 514
+    .line 577
     :cond_15
     :try_start_15
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
@@ -1871,26 +2348,26 @@
     :goto_25
     return v1
 
-    .line 515
+    .line 578
     :catchall_26
     move-exception v0
 
-    .line 516
+    .line 579
     return v2
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
     .registers 6
 
-    .line 82
+    .line 87
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 83
+    .line 88
     const-string p1, "onCreate"
 
     invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 85
+    .line 90
     const p1, 0x7f040005
 
     :try_start_b
@@ -1898,10 +2375,10 @@
     :try_end_e
     .catchall {:try_start_b .. :try_end_e} :catchall_11a
 
-    .line 90
+    .line 95
     nop
 
-    .line 91
+    .line 96
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->getWindow()Landroid/view/Window;
 
     move-result-object p1
@@ -1910,7 +2387,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/Window;->addFlags(I)V
 
-    .line 93
+    .line 98
     const p1, 0x7f030050
 
     invoke-virtual {p0, p1}, Lcom/novagrab/ui/PlayerActivity;->findViewById(I)Landroid/view/View;
@@ -1921,7 +2398,7 @@
 
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
-    .line 94
+    .line 99
     const p1, 0x7f030005
 
     invoke-virtual {p0, p1}, Lcom/novagrab/ui/PlayerActivity;->findViewById(I)Landroid/view/View;
@@ -1932,14 +2409,14 @@
 
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->banner:Landroid/widget/TextView;
 
-    .line 95
+    .line 100
     const p1, 0x7f03000e
 
     invoke-virtual {p0, p1}, Lcom/novagrab/ui/PlayerActivity;->findViewById(I)Landroid/view/View;
 
     move-result-object p1
 
-    .line 96
+    .line 101
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2016,34 +2493,34 @@
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 97
+    .line 102
     if-eqz p1, :cond_7d
 
-    .line 98
+    .line 103
     new-instance v0, Lcom/novagrab/ui/PlayerActivity$3;
 
     invoke-direct {v0, p0}, Lcom/novagrab/ui/PlayerActivity$3;-><init>(Lcom/novagrab/ui/PlayerActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 104
+    .line 109
     :cond_7d
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     if-nez p1, :cond_8a
 
-    .line 105
+    .line 110
     const-string p1, "\u6ca1\u6709\u753b\u9762\u63a7\u4ef6"
 
     invoke-direct {p0, p1}, Lcom/novagrab/ui/PlayerActivity;->toast(Ljava/lang/String;)V
 
-    .line 106
+    .line 111
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->finish()V
 
-    .line 107
+    .line 112
     return-void
 
-    .line 110
+    .line 115
     :cond_8a
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->getIntent()Landroid/content/Intent;
 
@@ -2057,7 +2534,7 @@
 
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->url:Ljava/lang/String;
 
-    .line 111
+    .line 116
     if-eqz p1, :cond_10e
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
@@ -2068,7 +2545,7 @@
 
     goto :goto_10e
 
-    .line 117
+    .line 122
     :cond_9f
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->getIntent()Landroid/content/Intent;
 
@@ -2080,7 +2557,7 @@
 
     move-result-object p1
 
-    .line 118
+    .line 123
     if-eqz p1, :cond_b1
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
@@ -2095,7 +2572,7 @@
     :cond_b3
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->warn:Ljava/lang/String;
 
-    .line 119
+    .line 124
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2134,24 +2611,24 @@
 
     invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 121
+    .line 126
     new-instance p1, Landroid/widget/MediaController;
 
     invoke-direct {p1, p0}, Landroid/widget/MediaController;-><init>(Landroid/content/Context;)V
 
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
 
-    .line 122
+    .line 127
     invoke-virtual {p1, p0}, Landroid/widget/MediaController;->setMediaPlayer(Landroid/widget/MediaController$MediaPlayerControl;)V
 
-    .line 123
+    .line 128
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
 
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     invoke-virtual {p1, v0}, Landroid/widget/MediaController;->setAnchorView(Landroid/view/View;)V
 
-    .line 125
+    .line 130
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     new-instance v0, Lcom/novagrab/ui/PlayerActivity$4;
@@ -2160,7 +2637,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/VideoView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 138
+    .line 143
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     invoke-virtual {p1}, Landroid/widget/VideoView;->getHolder()Landroid/view/SurfaceHolder;
@@ -2173,52 +2650,52 @@
 
     invoke-interface {p1, v0}, Landroid/view/SurfaceHolder;->addCallback(Landroid/view/SurfaceHolder$Callback;)V
 
-    .line 155
+    .line 160
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
 
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->ticker:Ljava/lang/Runnable;
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 156
+    .line 161
     return-void
 
-    .line 112
+    .line 117
     :cond_10e
     :goto_10e
     const-string p1, "\u6ca1\u6709\u64ad\u653e\u5730\u5740"
 
     invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 113
+    .line 118
     invoke-direct {p0, p1}, Lcom/novagrab/ui/PlayerActivity;->toast(Ljava/lang/String;)V
 
-    .line 114
+    .line 119
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->finish()V
 
-    .line 115
+    .line 120
     return-void
 
-    .line 86
+    .line 91
     :catchall_11a
     move-exception p1
 
-    .line 87
+    .line 92
     const-string v0, "setContentView \u5931\u8d25"
 
     invoke-static {v0, p1}, Lcom/novagrab/ui/PlayerActivity;->E(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 88
+    .line 93
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->finish()V
 
-    .line 89
+    .line 94
     return-void
 .end method
 
 .method protected onDestroy()V
     .registers 3
 
-    .line 437
+    .line 500
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2253,26 +2730,26 @@
 
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 438
+    .line 501
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->ticker:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 439
+    .line 502
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity;->watchdog:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 440
+    .line 503
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     if-eqz v0, :cond_3d
 
-    .line 442
+    .line 505
     :try_start_36
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
@@ -2280,32 +2757,32 @@
     :try_end_3b
     .catchall {:try_start_36 .. :try_end_3b} :catchall_3c
 
-    .line 444
+    .line 507
     goto :goto_3d
 
-    .line 443
+    .line 506
     :catchall_3c
     move-exception v0
 
-    .line 446
+    .line 509
     :cond_3d
     :goto_3d
     invoke-direct {p0}, Lcom/novagrab/ui/PlayerActivity;->teardown()V
 
-    .line 447
+    .line 510
     invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
 
-    .line 448
+    .line 511
     return-void
 .end method
 
 .method protected onPause()V
     .registers 3
 
-    .line 429
+    .line 492
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
 
-    .line 430
+    .line 493
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2340,7 +2817,7 @@
 
     move-result-object v0
 
-    .line 431
+    .line 494
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->getCurrentPosition()I
 
     move-result v1
@@ -2353,25 +2830,25 @@
 
     move-result-object v0
 
-    .line 430
+    .line 493
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 432
+    .line 495
     invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->pause()V
 
-    .line 433
+    .line 496
     return-void
 .end method
 
 .method public pause()V
     .registers 3
 
-    .line 463
+    .line 526
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     if-eqz v0, :cond_14
 
-    .line 465
+    .line 528
     :try_start_4
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
@@ -2381,26 +2858,26 @@
 
     if-eqz v0, :cond_11
 
-    .line 466
+    .line 529
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     invoke-virtual {v0}, Landroid/widget/VideoView;->pause()V
     :try_end_11
     .catchall {:try_start_4 .. :try_end_11} :catchall_12
 
-    .line 469
+    .line 532
     :cond_11
     goto :goto_13
 
-    .line 468
+    .line 531
     :catchall_12
     move-exception v0
 
-    .line 470
+    .line 533
     :goto_13
     return-void
 
-    .line 473
+    .line 536
     :cond_14
     :try_start_14
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
@@ -2417,22 +2894,22 @@
 
     if-eqz v0, :cond_27
 
-    .line 474
+    .line 537
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
     :try_end_27
     .catchall {:try_start_14 .. :try_end_27} :catchall_28
 
-    .line 477
+    .line 540
     :cond_27
     goto :goto_29
 
-    .line 476
+    .line 539
     :catchall_28
     move-exception v0
 
-    .line 478
+    .line 541
     :goto_29
     return-void
 .end method
@@ -2440,26 +2917,26 @@
 .method public seekTo(I)V
     .registers 4
 
-    .line 495
+    .line 558
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     if-eqz v0, :cond_e
 
-    .line 496
+    .line 559
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->prepared:Z
 
     if-eqz v0, :cond_d
 
-    .line 497
+    .line 560
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     invoke-virtual {v0, p1}, Landroid/widget/VideoView;->seekTo(I)V
 
-    .line 499
+    .line 562
     :cond_d
     return-void
 
-    .line 501
+    .line 564
     :cond_e
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
@@ -2469,15 +2946,15 @@
 
     if-eqz v1, :cond_53
 
-    .line 502
+    .line 565
     invoke-virtual {v0, p1}, Landroid/media/MediaPlayer;->seekTo(I)V
 
-    .line 503
+    .line 566
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
 
     if-eqz v0, :cond_53
 
-    .line 504
+    .line 567
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2530,7 +3007,7 @@
 
     invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
 
-    .line 507
+    .line 570
     :cond_53
     return-void
 .end method
@@ -2538,20 +3015,20 @@
 .method public start()V
     .registers 3
 
-    .line 453
+    .line 516
     iget-boolean v0, p0, Lcom/novagrab/ui/PlayerActivity;->fallback:Z
 
     if-eqz v0, :cond_a
 
-    .line 454
+    .line 517
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->video:Landroid/widget/VideoView;
 
     invoke-virtual {v0}, Landroid/widget/VideoView;->start()V
 
-    .line 455
+    .line 518
     return-void
 
-    .line 457
+    .line 520
     :cond_a
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity;->mp:Landroid/media/MediaPlayer;
 
@@ -2561,10 +3038,10 @@
 
     if-eqz v1, :cond_15
 
-    .line 458
+    .line 521
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
 
-    .line 460
+    .line 523
     :cond_15
     return-void
 .end method

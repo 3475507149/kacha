@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 73
+    .line 78
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$2;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public run()V
     .registers 4
 
-    .line 75
+    .line 80
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$2;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->refreshBanner()V
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$700(Lcom/novagrab/ui/PlayerActivity;)V
 
-    .line 76
+    .line 81
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$2;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;
@@ -56,6 +56,6 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 77
+    .line 82
     return-void
 .end method
