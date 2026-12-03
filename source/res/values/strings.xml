@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_parse">解析</string>
+    <string name="action_paste">读剪贴板</string>
+    <string name="action_retry">重试</string>
+    <string name="app_name">Kacha</string>
+    <string name="hint_link">"https://www.bilibili.com/video/BV…
+https://b23.tv/…
+整段分享文案也可以（只认 B站）"</string>
+    <string name="settings_title">设置</string>
+</resources>

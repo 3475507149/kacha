@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/surface" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dip" android:paddingBottom="34.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <Button android:id="@id/fb_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dip" android:text="← 返回" style="@style/Widget.Grab.Button.Ghost.Small" />
+        <TextView android:textSize="28.0sp" android:textStyle="bold" android:textColor="@color/text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="反馈" android:fontFamily="sans-serif-black" android:letterSpacing="-0.02" />
+        <TextView android:textSize="9.5sp" android:textColor="@color/accent_lime" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="FEEDBACK · 直达 3475507149@qq.com" android:fontFamily="sans-serif-medium" android:letterSpacing="0.16" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <TextView android:textSize="13.0sp" android:textColor="@color/text_dim" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="想要什么功能、哪里用得别扭、哪里出错，写清楚就行。点「发送」会列出手机上能发邮件的应用，选一个就直接进去：收件人、标题、机型信息全部已经填好，只需按一下发送。" android:lineSpacingMultiplier="1.55" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/text_faint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="联系方式选填；不填也能发，只是没办法回你。" android:lineSpacingMultiplier="1.55" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="内容" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="MESSAGE" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <EditText android:gravity="start|center|top" android:id="@id/fb_input" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:hint="例：能不能加个「只看 1080P」的筛选？／ 下载到 90% 就提示内存不足，手机还有 30GB。／ 作者页翻到第二页会闪一下。" android:minLines="7" android:inputType="textCapSentences|textMultiLine" android:importantForAutofill="no" style="@style/Widget.Grab.Input" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="22.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="联系方式" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="OPTIONAL" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <EditText android:textSize="13.0sp" android:id="@id/fb_contact" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:hint="QQ / 邮箱 / 微信，留了才收得到回复" android:minLines="1" android:singleLine="true" android:maxLength="120" android:inputType="text" android:importantForAutofill="no" style="@style/Widget.Grab.Input" />
+        <Button android:id="@id/fb_send" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:text="发送反馈" style="@style/Widget.Grab.Button" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <Button android:id="@id/fb_mail" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="其他邮件应用" android:layout_weight="1.0" style="@style/Widget.Grab.Button.Ghost" />
+            <Button android:id="@id/fb_copy" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="复制" android:layout_weight="0.6" android:layout_marginStart="10.0dip" style="@style/Widget.Grab.Button.Ghost" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/fb_state_box" android:background="@drawable/bg_wash" android:padding="16.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/text" android:id="@id/fb_state" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.25" android:fontFamily="sans-serif" />
+            <TextView android:textSize="12.5sp" android:textColor="@color/text_dim" android:id="@id/fb_detail" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:lineSpacingMultiplier="1.5" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="28.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="发送设置" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="SMTP" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <TextView android:textSize="13.5sp" android:textStyle="bold" android:textColor="@color/text" android:id="@id/fb_key_toggle" android:background="@drawable/bg_chip" android:padding="15.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="邮件授权码（点开）" android:fontFamily="sans-serif" />
+        <LinearLayout android:orientation="vertical" android:id="@id/fb_key_box" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <EditText android:textSize="13.0sp" android:id="@id/fb_key_input" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="粘贴 QQ 邮箱生成的 16 位授权码" android:minLines="1" android:singleLine="true" android:maxLength="64" android:inputType="textPassword" android:autofillHints="" style="@style/Widget.Grab.Input" />
+            <Button android:id="@id/fb_key_save" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="保存授权码" style="@style/Widget.Grab.Button.Ghost" />
+            <TextView android:textSize="11.5sp" android:textColor="@color/text_faint" android:id="@id/fb_key_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="拿法：电脑打开 mail.qq.com 登录 3475507149 → 设置 → 账户 → 开启「POP3/SMTP 服务」→ 按提示生成授权码。它和登录密码不是一回事，只存在本机应用私有目录，随时可以在 QQ 邮箱里作废重发。" android:lineSpacingMultiplier="1.55" />
+        </LinearLayout>
+        <TextView android:textSize="11.5sp" android:textColor="@color/text_faint" android:id="@id/fb_foot" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="反馈内容只发往 3475507149@qq.com，不经过任何第三方服务器，也不上传观看记录、链接或账号凭据。" android:lineSpacingMultiplier="1.55" />
+    </LinearLayout>
+</ScrollView>

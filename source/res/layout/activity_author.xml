@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/surface" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingTop="18.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/avatar" android:background="@drawable/bg_avatar" android:layout_width="70.0dip" android:layout_height="70.0dip" android:scaleType="centerCrop" android:contentDescription="头像" />
+            <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+                <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="@color/text" android:ellipsize="end" android:id="@id/name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="sans-serif-black" android:letterSpacing="-0.01" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/text_faint" android:id="@id/uid_source" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:maxLines="2" android:textIsSelectable="true" android:letterSpacing="0.04" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+            <LinearLayout style="@style/StatBox">
+                <TextView android:id="@id/stat_fans_num" android:text="—" style="@style/StatValue" />
+                <TextView android:text="粉丝" style="@style/StatLabel" />
+            </LinearLayout>
+            <LinearLayout style="@style/StatBox">
+                <TextView android:id="@id/stat_follow_num" android:text="—" style="@style/StatValue" />
+                <TextView android:text="关注" style="@style/StatLabel" />
+            </LinearLayout>
+            <LinearLayout style="@style/StatBox">
+                <TextView android:id="@id/stat_archive_num" android:text="—" style="@style/StatValue" />
+                <TextView android:text="投稿" style="@style/StatLabel" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="12.5sp" android:textColor="@color/text_dim" android:ellipsize="end" android:id="@id/sign_text" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:maxLines="3" android:lineSpacingMultiplier="1.5" />
+        <TextView android:textSize="10.0sp" android:textColor="@color/text_faint" android:id="@id/tab_counts" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:letterSpacing="0.04" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/manual_box" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <EditText android:id="@id/manual_input" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="手动填 UID，或 https://space.bilibili.com/123456" android:maxLines="1" android:minLines="1" android:inputType="text" style="@style/Widget.Grab.Input" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+            <Button android:id="@id/btn_manual_save" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="用这个 UID" android:layout_weight="1.0" style="@style/Widget.Grab.Button" />
+            <Button android:id="@id/btn_clear_cache" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="清除缓存" android:layout_weight="1.0" android:layout_marginStart="8.0dip" style="@style/Widget.Grab.Button.Ghost" />
+        </LinearLayout>
+        <TextView android:textSize="11.0sp" android:textColor="@color/text_faint" android:id="@id/manual_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:lineSpacingMultiplier="1.45" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/tabs_row" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <TextView android:id="@id/tab_dynamic" android:text="动态" style="@style/SpaceTab" />
+        <TextView android:id="@id/tab_archive" android:text="投稿" style="@style/SpaceTab" />
+        <TextView android:id="@id/tab_fav" android:text="收藏" style="@style/SpaceTab" />
+        <TextView android:id="@id/tab_like" android:text="点赞" style="@style/SpaceTab" />
+    </LinearLayout>
+    <View android:background="@color/outline" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="2.0dip" />
+    <ScrollView android:id="@id/content_scroll" android:layout_width="fill_parent" android:layout_height="0.0dip" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:id="@id/content_box" android:paddingTop="14.0dip" android:paddingBottom="18.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip" />
+    </ScrollView>
+    <LinearLayout android:orientation="vertical" android:paddingTop="10.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <TextView android:textSize="10.5sp" android:textColor="@color/text_dim" android:id="@id/url_text" android:background="@drawable/bg_chip" android:padding="11.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="3" android:lineSpacingMultiplier="1.4" android:textIsSelectable="true" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+            <Button android:id="@id/btn_copy_link" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="复制链接" android:layout_weight="1.0" style="@style/Widget.Grab.Button.Ghost" />
+            <Button android:id="@id/btn_browser" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="浏览器打开" android:layout_weight="1.0" android:layout_marginStart="8.0dip" style="@style/Widget.Grab.Button" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

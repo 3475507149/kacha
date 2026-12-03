@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/surface" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingTop="22.0dip" android:paddingBottom="34.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <TextView android:textSize="28.0sp" android:textStyle="bold" android:textColor="@color/text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="设置" android:fontFamily="sans-serif-black" android:letterSpacing="-0.02" />
+        <TextView android:textSize="9.5sp" android:textColor="@color/accent_lime" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="CREDENTIALS · ACCOUNT · PRIVACY" android:fontFamily="sans-serif-medium" android:letterSpacing="0.16" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="凭据" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="COOKIE" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <Button android:id="@id/btn_copy" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="复制 SESSDATA" style="@style/Widget.Grab.Button.Ghost" />
+        <Button android:id="@id/btn_clear_clip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="清空剪贴板" style="@style/Widget.Grab.Button.Ghost" />
+        <TextView android:textSize="11.5sp" android:textColor="@color/text_faint" android:id="@id/clip_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="复制会把完整 SESSDATA 明文放进系统剪贴板（其他应用可能读到）。60 秒后会自动清空，也可以随时点「清空剪贴板」立刻清。" android:lineSpacingMultiplier="1.55" />
+        <TextView android:textSize="13.5sp" android:textStyle="bold" android:textColor="@color/text" android:id="@id/manual_toggle" android:background="@drawable/bg_chip" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="手动填写 SESSDATA（点开）" android:fontFamily="sans-serif" />
+        <LinearLayout android:orientation="vertical" android:id="@id/manual_box" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+            <EditText android:textSize="13.0sp" android:id="@id/manual_input" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="粘贴 SESSDATA 的值" android:minLines="1" android:singleLine="true" android:maxLength="512" android:inputType="textPassword" android:autofillHints="" style="@style/Widget.Grab.Input" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <Button android:id="@id/btn_show" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="显示" android:layout_weight="1.0" style="@style/Widget.Grab.Button.Ghost" />
+                <Button android:id="@id/btn_save_manual" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="保存" android:layout_weight="1.0" android:layout_marginStart="8.0dip" style="@style/Widget.Grab.Button" />
+                <Button android:id="@id/btn_clear_input" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="清空" android:layout_weight="1.0" android:layout_marginStart="8.0dip" style="@style/Widget.Grab.Button.Ghost" />
+            </LinearLayout>
+            <TextView android:textSize="11.0sp" android:textColor="@color/text_faint" android:id="@id/manual_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="只接受 SESSDATA 这一段的值；粘贴整段 Cookie 会被拒绝并说明原因。保存后与「登录 B站」共用同一份私有存储，互相覆盖。" android:lineSpacingMultiplier="1.55" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="账号" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="ACCOUNT" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/text" android:id="@id/state" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.25" android:fontFamily="sans-serif" />
+            <TextView android:textSize="12.5sp" android:textColor="@color/text_dim" android:id="@id/detail" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:lineSpacingMultiplier="1.5" />
+        </LinearLayout>
+        <Button android:id="@id/btn_login" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="登录 B站" style="@style/Widget.Grab.Button" />
+        <Button android:id="@id/btn_logout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="退出登录" style="@style/Widget.Grab.Button.Ghost" />
+        <TextView android:textSize="11.5sp" android:textColor="@color/text_faint" android:id="@id/logout_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="退出登录会同时清掉三条 cookie 和 WebView 里留下的登录状态；不登录也能用，只是拿不到登录后才给的清晰度档位。" android:lineSpacingMultiplier="1.55" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="登录方式" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="HOW" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <TextView android:textSize="12.5sp" android:textColor="@color/text_dim" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="点「登录 B站」会用内置 WebView 打开 B站 官方登录页（passport.bilibili.com/login）。扫码、账号密码、短信验证、人机验证全在你和官方页面之间完成，应用不拦截、不注入、不代填，也不保存密码。" android:lineSpacingMultiplier="1.6" />
+        <TextView android:textSize="12.5sp" android:textColor="@color/text_dim" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="登录成功后只读取三条 cookie：SESSDATA（会话）、bili_jct（表单 token）、DedeUserID（UID）。它们存在应用私有目录（非 root 读不到），只用于本机请求，不上传任何服务器；界面上只显示掩码或 UID，不显示明文。" android:lineSpacingMultiplier="1.6" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+            <View android:background="@drawable/bg_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="隐私" android:layout_marginStart="8.0dip" style="@style/Text.Section" />
+            <TextView android:textColor="@color/text_faint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:text="PRIVACY" android:layout_marginStart="8.0dip" style="@style/Text.Micro" />
+            <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <TextView android:textSize="12.5sp" android:textColor="@color/text_dim" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="· 只保存前面那三条 cookie、一个本地生成的 buvid3、以及最近解析过的链接文本\n· 不收集设备信息、不上传统计、没有账号体系\n· 视频与封面分别存到 Download/Kacha 与 Pictures/Kacha\n· 退出登录后凭证立即失效，下次解析自动回到访客档位" android:lineSpacingMultiplier="1.65" />
+    </LinearLayout>
+</ScrollView>

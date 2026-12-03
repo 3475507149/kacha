@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="error">#ffff5c6e</color>
+    <color name="ok">#ff4ade80</color>
+    <color name="on_primary">#ffffffff</color>
+    <color name="outline">#ff2c2940</color>
+    <color name="primary">#ff7c5cff</color>
+    <color name="primary_dark">#ff6446e8</color>
+    <color name="scrim">#cc050508</color>
+    <color name="surface">#ff0a0a0f</color>
+    <color name="surface_alt">#ff16151e</color>
+    <color name="surface_sunken">#ff050508</color>
+    <color name="text">#fff6f3ff</color>
+    <color name="text_dim">#ffa9a3c4</color>
+    <color name="text_faint">#ff7a7494</color>
+    <color name="warn">#ffffc53d</color>
+    <color name="accent_soft">#337c5cff</color>
+    <color name="ic_launcher_bg">#ff7c5cff</color>
+    <color name="accent_lime">#ffc8ff3d</color>
+    <color name="accent_pink">#ffff4d8d</color>
+    <color name="accent_cyan">#ff3be8ff</color>
+    <color name="hero_dim">#d9ffffff</color>
+    <color name="hero_ghost">#33ffffff</color>
+    <color name="field">#ff121119</color>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <VideoView android:layout_gravity="center" android:id="@id/video" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <TextView android:textSize="12.0sp" android:textColor="@color/on_primary" android:layout_gravity="top" android:id="@id/banner" android:background="#cc7c5cff" android:padding="12.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <Button android:textColor="@color/on_primary" android:layout_gravity="end|bottom|center" android:id="@id/btn_close" android:background="@drawable/bg_glass" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="20.0dip" android:minWidth="0.0dip" android:text="关闭" style="@style/Widget.Grab.Button.Ghost" />
+</FrameLayout>

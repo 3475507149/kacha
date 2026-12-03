@@ -1,17 +1,24 @@
-版权所有 (c) 2026 咔嚓 Kacha
+MIT License
 
-保留所有权利（All rights reserved）。
+Copyright (c) 2026 咔嚓 Kacha
 
-一、允许
-1. 任何人可以免费下载、安装、在个人设备上使用本软件。
-2. 可以在个人设备上为备份目的保留安装包。
+本许可适用于本仓库中由本项目编写的部分：构建脚本（build/）、文档、以及新增或修改过的
+代码（源码树 source/ 中的对应文件）。基线安装包及其反编译代码的权利范围见 NOTICE.md。
 
-二、禁止
-1. 不得对本软件进行反编译、反汇编、二次打包或修改后发布。
-2. 不得将本软件或其安装包用于商业用途、售卖、捆绑分发。
-3. 不得移除或篡改本软件中的版权信息、作者标识。
-4. 不得利用本软件抓取、传播无授权的内容。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-三、免责
-本软件按「现状」提供，不附带任何明示或暗示的担保。因使用本软件造成的任何直接或间接损失，作者不承担责任。
-使用者应自行确保其使用行为符合当地法律法规及所访问平台的服务条款。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

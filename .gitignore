@@ -5,10 +5,8 @@ Thumbs.db
 # 构建产物
 *.idsig
 *.unaligned.apk
-build/
+Kacha-build.apk
+__pycache__/
 
 # 本地草稿
 *.tmp
-
-# 发版脚本（本地工具）
-publish*.js
