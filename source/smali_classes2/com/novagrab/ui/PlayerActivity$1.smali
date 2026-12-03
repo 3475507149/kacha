@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 61
+    .line 63
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 63
+    .line 65
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->prepared:Z
@@ -46,7 +46,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_6c
+    if-nez v0, :cond_7c
 
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
@@ -55,7 +55,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_6c
+    if-nez v0, :cond_7c
 
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
@@ -64,9 +64,9 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_6c
+    if-eqz v0, :cond_7c
 
-    .line 64
+    .line 66
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -77,7 +77,7 @@
 
     move-result-object v0
 
-    .line 65
+    .line 67
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
@@ -118,7 +118,7 @@
 
     move-result-object v0
 
-    .line 66
+    .line 68
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
@@ -149,23 +149,40 @@
 
     move-result-object v0
 
+    const-string v1, " reads="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
+
+    # invokes: Lcom/novagrab/ui/PlayerActivity;->reads()I
+    invoke-static {v1}, Lcom/novagrab/ui/PlayerActivity;->access$400(Lcom/novagrab/ui/PlayerActivity;)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 64
+    .line 66
     # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
-    invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$400(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$500(Ljava/lang/String;)V
 
-    .line 67
+    .line 69
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     const/4 v1, 0x0
 
-    # invokes: Lcom/novagrab/ui/PlayerActivity;->handleError(II)V
-    invoke-static {v0, v1, v1}, Lcom/novagrab/ui/PlayerActivity;->access$500(Lcom/novagrab/ui/PlayerActivity;II)V
+    # invokes: Lcom/novagrab/ui/PlayerActivity;->fail(ZII)V
+    invoke-static {v0, v1, v1, v1}, Lcom/novagrab/ui/PlayerActivity;->access$600(Lcom/novagrab/ui/PlayerActivity;ZII)V
 
-    .line 69
-    :cond_6c
+    .line 71
+    :cond_7c
     return-void
 .end method

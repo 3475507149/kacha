@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 205
+    .line 207
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$8;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,27 +38,27 @@
 .method public onCompletion(Landroid/media/MediaPlayer;)V
     .registers 2
 
-    .line 207
+    .line 209
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$8;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
-    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$800(Lcom/novagrab/ui/PlayerActivity;)Landroid/widget/MediaController;
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$900(Lcom/novagrab/ui/PlayerActivity;)Landroid/widget/MediaController;
 
     move-result-object p1
 
     if-eqz p1, :cond_11
 
-    .line 208
+    .line 210
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$8;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
-    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$800(Lcom/novagrab/ui/PlayerActivity;)Landroid/widget/MediaController;
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$900(Lcom/novagrab/ui/PlayerActivity;)Landroid/widget/MediaController;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/widget/MediaController;->show()V
 
-    .line 210
+    .line 212
     :cond_11
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 246
+    .line 260
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPrepared(Landroid/media/MediaPlayer;)V
     .registers 5
 
-    .line 248
+    .line 262
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     const/4 v1, 0x1
@@ -46,7 +46,7 @@
     # setter for: Lcom/novagrab/ui/PlayerActivity;->prepared:Z
     invoke-static {v0, v1}, Lcom/novagrab/ui/PlayerActivity;->access$002(Lcom/novagrab/ui/PlayerActivity;Z)Z
 
-    .line 249
+    .line 263
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -54,9 +54,9 @@
     move-result-wide v1
 
     # setter for: Lcom/novagrab/ui/PlayerActivity;->preparedAt:J
-    invoke-static {v0, v1, v2}, Lcom/novagrab/ui/PlayerActivity;->access$1202(Lcom/novagrab/ui/PlayerActivity;J)J
+    invoke-static {v0, v1, v2}, Lcom/novagrab/ui/PlayerActivity;->access$1302(Lcom/novagrab/ui/PlayerActivity;J)J
 
-    .line 250
+    .line 264
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -70,7 +70,7 @@
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity$10;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->safeDur(Landroid/media/MediaPlayer;)Ljava/lang/String;
-    invoke-static {v1, p1}, Lcom/novagrab/ui/PlayerActivity;->access$1300(Lcom/novagrab/ui/PlayerActivity;Landroid/media/MediaPlayer;)Ljava/lang/String;
+    invoke-static {v1, p1}, Lcom/novagrab/ui/PlayerActivity;->access$1400(Lcom/novagrab/ui/PlayerActivity;Landroid/media/MediaPlayer;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -83,28 +83,28 @@
     move-result-object v0
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
-    invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$400(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$500(Ljava/lang/String;)V
 
-    .line 252
+    .line 266
     :try_start_2b
     invoke-virtual {p1}, Landroid/media/MediaPlayer;->start()V
     :try_end_2e
     .catchall {:try_start_2b .. :try_end_2e} :catchall_2f
 
-    .line 255
+    .line 269
     goto :goto_35
 
-    .line 253
+    .line 267
     :catchall_2f
     move-exception p1
 
-    .line 254
+    .line 268
     const-string v0, "fallback start \u5931\u8d25"
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->E(Ljava/lang/String;Ljava/lang/Throwable;)V
-    invoke-static {v0, p1}, Lcom/novagrab/ui/PlayerActivity;->access$1400(Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {v0, p1}, Lcom/novagrab/ui/PlayerActivity;->access$1500(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 256
+    .line 270
     :goto_35
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 274
+    .line 288
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$13;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onError(Landroid/media/MediaPlayer;II)Z
     .registers 5
 
-    .line 276
+    .line 290
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -68,15 +68,15 @@
     move-result-object p1
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
-    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$400(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$500(Ljava/lang/String;)V
 
-    .line 277
+    .line 291
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$13;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->showError(II)V
-    invoke-static {p1, p2, p3}, Lcom/novagrab/ui/PlayerActivity;->access$1600(Lcom/novagrab/ui/PlayerActivity;II)V
+    invoke-static {p1, p2, p3}, Lcom/novagrab/ui/PlayerActivity;->access$1700(Lcom/novagrab/ui/PlayerActivity;II)V
 
-    .line 278
+    .line 292
     const/4 p1, 0x1
 
     return p1

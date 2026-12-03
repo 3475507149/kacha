@@ -3,6 +3,14 @@
 .source "RangeReader.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/novagrab/dl/RangeReader$HttpException;
+    }
+.end annotation
+
+
 # static fields
 .field private static final BLOCK:I = 0x100000
 
@@ -92,63 +100,96 @@
     return-void
 .end method
 
+.method private blockEnd(J)J
+    .registers 9
+
+    .line 252
+    const-wide/32 v0, 0x100000
+
+    add-long/2addr p1, v0
+
+    const-wide/16 v0, 0x1
+
+    sub-long/2addr p1, v0
+
+    .line 253
+    iget-wide v2, p0, Lcom/novagrab/dl/RangeReader;->size:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v2, v4
+
+    if-lez v4, :cond_15
+
+    cmp-long v4, p1, v2
+
+    if-ltz v4, :cond_15
+
+    .line 254
+    sub-long p1, v2, v0
+
+    .line 256
+    :cond_15
+    return-wide p1
+.end method
+
 .method private closeStream()V
     .registers 3
 
-    .line 276
+    .line 310
     iget-object v0, p0, Lcom/novagrab/dl/RangeReader;->in:Ljava/io/InputStream;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_c
 
-    .line 278
+    .line 312
     :try_start_5
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_8
     .catchall {:try_start_5 .. :try_end_8} :catchall_9
 
-    .line 280
+    .line 314
     goto :goto_a
 
-    .line 279
+    .line 313
     :catchall_9
     move-exception v0
 
-    .line 281
+    .line 315
     :goto_a
     iput-object v1, p0, Lcom/novagrab/dl/RangeReader;->in:Ljava/io/InputStream;
 
-    .line 283
+    .line 317
     :cond_c
     iget-object v0, p0, Lcom/novagrab/dl/RangeReader;->conn:Ljava/net/HttpURLConnection;
 
     if-eqz v0, :cond_17
 
-    .line 285
+    .line 319
     :try_start_10
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_13
     .catchall {:try_start_10 .. :try_end_13} :catchall_14
 
-    .line 287
+    .line 321
     goto :goto_15
 
-    .line 286
+    .line 320
     :catchall_14
     move-exception v0
 
-    .line 288
+    .line 322
     :goto_15
     iput-object v1, p0, Lcom/novagrab/dl/RangeReader;->conn:Ljava/net/HttpURLConnection;
 
-    .line 290
+    .line 324
     :cond_17
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
 
-    .line 291
+    .line 325
     return-void
 .end method
 
@@ -160,19 +201,19 @@
         }
     .end annotation
 
-    .line 206
+    .line 215
     new-instance v0, Ljava/net/URL;
 
     iget-object v1, p0, Lcom/novagrab/dl/RangeReader;->url:Ljava/lang/String;
 
     invoke-direct {v0, v1}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    .line 207
+    .line 216
     const/4 v1, 0x0
 
     move v2, v1
 
-    .line 208
+    .line 217
     :goto_9
     invoke-virtual {v0}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
 
@@ -180,30 +221,30 @@
 
     check-cast v3, Ljava/net/HttpURLConnection;
 
-    .line 209
+    .line 218
     const/16 v4, 0x2ee0
 
     invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 210
+    .line 219
     const/16 v4, 0x4e20
 
     invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 211
+    .line 220
     invoke-virtual {v3, v1}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 212
+    .line 221
     invoke-virtual {v3, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
 
-    .line 213
+    .line 222
     const-string v4, "Accept-Encoding"
 
     const-string v5, "identity"
 
     invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 214
+    .line 223
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -236,12 +277,12 @@
 
     invoke-virtual {v3, v5, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 215
+    .line 224
     iget-object v4, p0, Lcom/novagrab/dl/RangeReader;->headers:Ljava/util/Map;
 
     if-eqz v4, :cond_7c
 
-    .line 216
+    .line 225
     invoke-interface {v4}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object v4
@@ -263,7 +304,7 @@
 
     check-cast v5, Ljava/util/Map$Entry;
 
-    .line 217
+    .line 226
     invoke-interface {v5}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v6
@@ -276,7 +317,7 @@
 
     if-eqz v6, :cond_7b
 
-    .line 218
+    .line 227
     invoke-interface {v5}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v6
@@ -291,147 +332,146 @@
 
     invoke-virtual {v3, v6, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 220
+    .line 229
     :cond_7b
     goto :goto_54
 
-    .line 222
+    .line 231
     :cond_7c
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v4
 
-    .line 223
+    .line 232
     iput v4, p0, Lcom/novagrab/dl/RangeReader;->lastCode:I
 
-    .line 224
+    .line 233
     const/16 v5, 0x12d
 
-    if-eq v4, v5, :cond_bd
+    if-eq v4, v5, :cond_bc
 
     const/16 v5, 0x12e
 
-    if-eq v4, v5, :cond_bd
+    if-eq v4, v5, :cond_bc
 
     const/16 v5, 0x12f
 
-    if-eq v4, v5, :cond_bd
+    if-eq v4, v5, :cond_bc
 
     const/16 v5, 0x133
 
-    if-eq v4, v5, :cond_bd
+    if-eq v4, v5, :cond_bc
 
     const/16 v5, 0x134
 
     if-ne v4, v5, :cond_97
 
-    goto :goto_bd
+    goto :goto_bc
 
-    .line 233
+    .line 242
     :cond_97
     const/16 p1, 0xc8
 
-    if-eq v4, p1, :cond_bc
+    if-eq v4, p1, :cond_bb
 
     const/16 p1, 0xce
 
     if-ne v4, p1, :cond_a0
 
-    goto :goto_bc
+    goto :goto_bb
 
-    .line 234
+    .line 243
     :cond_a0
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 235
-    new-instance p1, Ljava/io/IOException;
+    .line 244
+    new-instance p1, Ljava/lang/StringBuilder;
 
-    new-instance p2, Ljava/lang/StringBuilder;
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+    const-string p2, "HTTP "
 
-    const-string p3, "HTTP "
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object p1
 
-    move-result-object p2
+    invoke-virtual {p1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object p1
 
-    move-result-object p2
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object p1
 
-    move-result-object p2
+    invoke-direct {p0, v4, p1}, Lcom/novagrab/dl/RangeReader;->httpErr(ILjava/lang/String;)Lcom/novagrab/dl/RangeReader$HttpException;
 
-    invoke-direct {p1, p2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    move-result-object p1
 
     throw p1
 
-    .line 237
-    :cond_bc
-    :goto_bc
+    .line 246
+    :cond_bb
+    :goto_bb
     return-object v3
 
-    .line 225
-    :cond_bd
-    :goto_bd
+    .line 234
+    :cond_bc
+    :goto_bc
     const-string v5, "Location"
 
     invoke-virtual {v3, v5}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 226
+    .line 235
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 227
-    if-eqz v5, :cond_d6
+    .line 236
+    if-eqz v5, :cond_d5
 
     const/4 v3, 0x5
 
-    if-ge v2, v3, :cond_d6
+    if-ge v2, v3, :cond_d5
 
-    .line 230
+    .line 239
     new-instance v3, Ljava/net/URL;
 
     invoke-direct {v3, v0, v5}, Ljava/net/URL;-><init>(Ljava/net/URL;Ljava/lang/String;)V
 
-    .line 231
+    .line 240
     nop
 
-    .line 207
+    .line 216
     add-int/lit8 v2, v2, 0x1
 
     move-object v0, v3
 
     goto/16 :goto_9
 
-    .line 228
-    :cond_d6
-    new-instance p1, Ljava/io/IOException;
+    .line 237
+    :cond_d5
+    const-string p1, "\u91cd\u5b9a\u5411"
 
-    new-instance p2, Ljava/lang/StringBuilder;
+    invoke-direct {p0, v4, p1}, Lcom/novagrab/dl/RangeReader;->httpErr(ILjava/lang/String;)Lcom/novagrab/dl/RangeReader$HttpException;
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string p3, "\u91cd\u5b9a\u5411 "
-
-    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-direct {p1, p2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    move-result-object p1
 
     throw p1
+.end method
+
+.method private httpErr(ILjava/lang/String;)Lcom/novagrab/dl/RangeReader$HttpException;
+    .registers 4
+
+    .line 260
+    new-instance v0, Lcom/novagrab/dl/RangeReader$HttpException;
+
+    invoke-direct {v0, p1, p2}, Lcom/novagrab/dl/RangeReader$HttpException;-><init>(ILjava/lang/String;)V
+
+    .line 261
+    invoke-direct {p0, v0}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
+
+    .line 262
+    return-object v0
 .end method
 
 .method private inBlock(J)Z
@@ -470,7 +510,7 @@
 .end method
 
 .method private loadBlock(J)Z
-    .registers 16
+    .registers 12
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -514,168 +554,204 @@
 
     .line 117
     :goto_19
-    const-wide/16 v4, 0x1
+    if-nez v0, :cond_37
 
-    const-wide/32 v6, 0x100000
+    .line 119
+    :try_start_1b
+    invoke-direct {p0, p1, p2}, Lcom/novagrab/dl/RangeReader;->blockEnd(J)J
 
-    if-nez v0, :cond_26
+    move-result-wide v4
 
-    .line 118
-    add-long v8, p1, v6
-
-    sub-long/2addr v8, v4
-
-    invoke-direct {p0, p1, p2, v8, v9}, Lcom/novagrab/dl/RangeReader;->open(JJ)V
-
-    .line 120
-    :cond_26
-    iput-wide p1, p0, Lcom/novagrab/dl/RangeReader;->blkStart:J
-
-    .line 121
-    iput v3, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
-
-    .line 122
-    move v0, v3
-
-    :goto_2b
-    const/4 v8, 0x2
-
-    if-ge v0, v8, :cond_75
-
-    .line 123
-    :goto_2e
-    iget v8, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
-
-    if-ge v8, v1, :cond_6d
-
-    .line 126
-    :try_start_32
-    iget-object v9, p0, Lcom/novagrab/dl/RangeReader;->in:Ljava/io/InputStream;
-
-    iget-object v10, p0, Lcom/novagrab/dl/RangeReader;->blk:[B
-
-    sub-int v11, v1, v8
-
-    invoke-virtual {v9, v10, v8, v11}, Ljava/io/InputStream;->read([BII)I
-
-    move-result v8
-    :try_end_3c
-    .catch Ljava/io/IOException; {:try_start_32 .. :try_end_3c} :catch_54
-
-    .line 140
-    nop
-
-    .line 141
-    if-gez v8, :cond_43
-
-    .line 142
-    invoke-direct {p0}, Lcom/novagrab/dl/RangeReader;->closeStream()V
-
-    .line 143
-    goto :goto_6d
-
-    .line 145
-    :cond_43
-    iget v9, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
-
-    add-int/2addr v9, v8
-
-    iput v9, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
-
-    .line 146
-    iget-wide v9, p0, Lcom/novagrab/dl/RangeReader;->loaded:J
-
-    int-to-long v11, v8
-
-    add-long/2addr v9, v11
-
-    iput-wide v9, p0, Lcom/novagrab/dl/RangeReader;->loaded:J
-
-    .line 147
-    iget-wide v8, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
-
-    add-long/2addr v8, v11
-
-    iput-wide v8, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
-
-    .line 148
-    goto :goto_2e
+    invoke-direct {p0, p1, p2, v4, v5}, Lcom/novagrab/dl/RangeReader;->open(JJ)V
+    :try_end_22
+    .catch Lcom/novagrab/dl/RangeReader$HttpException; {:try_start_1b .. :try_end_22} :catch_23
 
     .line 127
-    :catch_54
-    move-exception v8
+    goto :goto_37
 
-    .line 128
-    invoke-direct {p0}, Lcom/novagrab/dl/RangeReader;->closeStream()V
+    .line 120
+    :catch_23
+    move-exception v0
+
+    .line 121
+    iget v1, v0, Lcom/novagrab/dl/RangeReader$HttpException;->code:I
+
+    const/16 v2, 0x1a0
+
+    if-ne v1, v2, :cond_36
+
+    .line 123
+    const-wide/16 v0, 0x0
+
+    cmp-long v0, p1, v0
+
+    if-lez v0, :cond_31
+
+    goto :goto_33
+
+    :cond_31
+    iget-wide p1, p0, Lcom/novagrab/dl/RangeReader;->size:J
+
+    :goto_33
+    iput-wide p1, p0, Lcom/novagrab/dl/RangeReader;->size:J
+
+    .line 124
+    return v3
+
+    .line 126
+    :cond_36
+    throw v0
 
     .line 129
-    iget v9, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
-
-    if-lez v9, :cond_5d
+    :cond_37
+    :goto_37
+    iput-wide p1, p0, Lcom/novagrab/dl/RangeReader;->blkStart:J
 
     .line 130
-    goto :goto_6d
+    iput v3, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
+
+    .line 131
+    move v0, v3
+
+    :goto_3c
+    const/4 v4, 0x2
+
+    if-ge v0, v4, :cond_87
 
     .line 132
-    :cond_5d
-    if-nez v0, :cond_69
+    :goto_3f
+    iget v4, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
 
-    .line 134
-    invoke-direct {p0, v8}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
+    if-ge v4, v1, :cond_7f
 
     .line 135
-    add-long v8, p1, v6
+    :try_start_43
+    iget-object v5, p0, Lcom/novagrab/dl/RangeReader;->in:Ljava/io/InputStream;
 
-    sub-long/2addr v8, v4
+    iget-object v6, p0, Lcom/novagrab/dl/RangeReader;->blk:[B
 
-    invoke-direct {p0, p1, p2, v8, v9}, Lcom/novagrab/dl/RangeReader;->open(JJ)V
+    sub-int v7, v1, v4
 
-    .line 136
-    goto :goto_6d
+    invoke-virtual {v5, v6, v4, v7}, Ljava/io/InputStream;->read([BII)I
 
-    .line 138
-    :cond_69
-    invoke-direct {p0, v8}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
-
-    .line 139
-    throw v8
+    move-result v4
+    :try_end_4d
+    .catch Ljava/io/IOException; {:try_start_43 .. :try_end_4d} :catch_65
 
     .line 149
-    :cond_6d
-    :goto_6d
-    iget v8, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
-
-    if-lez v8, :cond_72
+    nop
 
     .line 150
-    goto :goto_75
+    if-gez v4, :cond_54
 
-    .line 122
-    :cond_72
+    .line 151
+    invoke-direct {p0}, Lcom/novagrab/dl/RangeReader;->closeStream()V
+
+    .line 152
+    goto :goto_7f
+
+    .line 154
+    :cond_54
+    iget v5, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
+
+    add-int/2addr v5, v4
+
+    iput v5, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
+
+    .line 155
+    iget-wide v5, p0, Lcom/novagrab/dl/RangeReader;->loaded:J
+
+    int-to-long v7, v4
+
+    add-long/2addr v5, v7
+
+    iput-wide v5, p0, Lcom/novagrab/dl/RangeReader;->loaded:J
+
+    .line 156
+    iget-wide v4, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
+
+    add-long/2addr v4, v7
+
+    iput-wide v4, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
+
+    .line 157
+    goto :goto_3f
+
+    .line 136
+    :catch_65
+    move-exception v4
+
+    .line 137
+    invoke-direct {p0}, Lcom/novagrab/dl/RangeReader;->closeStream()V
+
+    .line 138
+    iget v5, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
+
+    if-lez v5, :cond_6e
+
+    .line 139
+    goto :goto_7f
+
+    .line 141
+    :cond_6e
+    if-nez v0, :cond_7b
+
+    .line 143
+    invoke-direct {p0, v4}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
+
+    .line 144
+    invoke-direct {p0, p1, p2}, Lcom/novagrab/dl/RangeReader;->blockEnd(J)J
+
+    move-result-wide v4
+
+    invoke-direct {p0, p1, p2, v4, v5}, Lcom/novagrab/dl/RangeReader;->open(JJ)V
+
+    .line 145
+    goto :goto_7f
+
+    .line 147
+    :cond_7b
+    invoke-direct {p0, v4}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
+
+    .line 148
+    throw v4
+
+    .line 158
+    :cond_7f
+    :goto_7f
+    iget v4, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
+
+    if-lez v4, :cond_84
+
+    .line 159
+    goto :goto_87
+
+    .line 131
+    :cond_84
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_2b
+    goto :goto_3c
 
-    .line 153
-    :cond_75
-    :goto_75
+    .line 162
+    :cond_87
+    :goto_87
     iget p1, p0, Lcom/novagrab/dl/RangeReader;->blkLen:I
 
-    if-lez p1, :cond_7a
+    if-lez p1, :cond_8c
 
-    goto :goto_7b
+    goto :goto_8d
 
-    :cond_7a
+    :cond_8c
     move v2, v3
 
-    :goto_7b
+    :goto_8d
     return v2
 .end method
 
 .method private note(Ljava/io/IOException;)V
     .registers 4
 
-    .line 242
+    .line 276
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -684,12 +760,12 @@
 
     move-result-object v0
 
-    .line 243
+    .line 277
     invoke-virtual {p1}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 244
+    .line 278
     if-eqz p1, :cond_2c
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
@@ -727,7 +803,7 @@
     :goto_2c
     iput-object v0, p0, Lcom/novagrab/dl/RangeReader;->lastErr:Ljava/lang/String;
 
-    .line 245
+    .line 279
     return-void
 .end method
 
@@ -739,21 +815,21 @@
         }
     .end annotation
 
-    .line 186
+    .line 195
     invoke-direct {p0}, Lcom/novagrab/dl/RangeReader;->closeStream()V
 
-    .line 187
+    .line 196
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/novagrab/dl/RangeReader;->connect(JJ)Ljava/net/HttpURLConnection;
 
     move-result-object p3
 
-    .line 190
+    .line 199
     :try_start_7
     invoke-virtual {p3}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object p4
 
-    .line 191
+    .line 200
     iget v0, p0, Lcom/novagrab/dl/RangeReader;->lastCode:I
 
     const/16 v1, 0xc8
@@ -766,53 +842,53 @@
 
     if-lez v0, :cond_1a
 
-    .line 193
+    .line 202
     invoke-static {p4, p1, p2}, Lcom/novagrab/dl/RangeReader;->skipFully(Ljava/io/InputStream;J)V
     :try_end_1a
     .catch Ljava/io/IOException; {:try_start_7 .. :try_end_1a} :catch_22
 
-    .line 199
+    .line 208
     :cond_1a
     nop
 
-    .line 200
+    .line 209
     iput-object p3, p0, Lcom/novagrab/dl/RangeReader;->conn:Ljava/net/HttpURLConnection;
 
-    .line 201
+    .line 210
     iput-object p4, p0, Lcom/novagrab/dl/RangeReader;->in:Ljava/io/InputStream;
 
-    .line 202
+    .line 211
     iput-wide p1, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
 
-    .line 203
+    .line 212
     return-void
 
-    .line 195
+    .line 204
     :catch_22
     move-exception p1
 
-    .line 196
+    .line 205
     invoke-virtual {p3}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 197
+    .line 206
     invoke-direct {p0, p1}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
 
-    .line 198
+    .line 207
     throw p1
 .end method
 
 .method private static parseTotal(Ljava/lang/String;)J
     .registers 5
 
-    .line 248
+    .line 282
     const-wide/16 v0, -0x1
 
     if-nez p0, :cond_5
 
-    .line 249
+    .line 283
     return-wide v0
 
-    .line 251
+    .line 285
     :cond_5
     const/16 v2, 0x2f
 
@@ -820,7 +896,7 @@
 
     move-result v2
 
-    .line 252
+    .line 286
     if-ltz v2, :cond_25
 
     add-int/lit8 v2, v2, 0x1
@@ -833,7 +909,7 @@
 
     goto :goto_25
 
-    .line 256
+    .line 290
     :cond_16
     :try_start_16
     invoke-virtual {p0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -852,14 +928,14 @@
 
     return-wide v0
 
-    .line 257
+    .line 291
     :catch_23
     move-exception p0
 
-    .line 258
+    .line 292
     return-wide v0
 
-    .line 253
+    .line 287
     :cond_25
     :goto_25
     return-wide v0
@@ -873,7 +949,7 @@
         }
     .end annotation
 
-    .line 161
+    .line 170
     const-wide/32 v0, 0xfffff
 
     const-wide/16 v2, 0x0
@@ -882,7 +958,7 @@
 
     move-result-object v0
 
-    .line 162
+    .line 171
     const-string v1, "Content-Range"
 
     invoke-virtual {v0, v1}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
@@ -893,7 +969,7 @@
 
     move-result-wide v4
 
-    .line 163
+    .line 172
     cmp-long v1, v4, v2
 
     if-gtz v1, :cond_27
@@ -904,31 +980,31 @@
 
     if-ne v1, v6, :cond_27
 
-    .line 164
+    .line 173
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getContentLength()I
 
     move-result v1
 
     int-to-long v6, v1
 
-    .line 165
+    .line 174
     cmp-long v1, v6, v2
 
     if-lez v1, :cond_27
 
-    .line 166
+    .line 175
     move-wide v4, v6
 
-    .line 169
+    .line 178
     :cond_27
     cmp-long v1, v4, v2
 
     if-lez v1, :cond_41
 
-    .line 173
+    .line 182
     iput-wide v4, p0, Lcom/novagrab/dl/RangeReader;->size:J
 
-    .line 175
+    .line 184
     :try_start_2d
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
@@ -936,43 +1012,45 @@
 
     iput-object v1, p0, Lcom/novagrab/dl/RangeReader;->in:Ljava/io/InputStream;
 
-    .line 176
+    .line 185
     iput-object v0, p0, Lcom/novagrab/dl/RangeReader;->conn:Ljava/net/HttpURLConnection;
 
-    .line 177
+    .line 186
     iput-wide v2, p0, Lcom/novagrab/dl/RangeReader;->connPos:J
     :try_end_37
     .catch Ljava/io/IOException; {:try_start_2d .. :try_end_37} :catch_39
 
-    .line 182
+    .line 191
     nop
 
-    .line 183
+    .line 192
     return-void
 
-    .line 178
+    .line 187
     :catch_39
     move-exception v1
 
-    .line 179
+    .line 188
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 180
+    .line 189
     invoke-direct {p0, v1}, Lcom/novagrab/dl/RangeReader;->note(Ljava/io/IOException;)V
 
-    .line 181
+    .line 190
     throw v1
 
-    .line 170
+    .line 179
     :cond_41
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 171
-    new-instance v0, Ljava/io/IOException;
+    .line 180
+    iget v0, p0, Lcom/novagrab/dl/RangeReader;->lastCode:I
 
     const-string v1, "\u6ca1\u6709 Content-Range"
 
-    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, v0, v1}, Lcom/novagrab/dl/RangeReader;->httpErr(ILjava/lang/String;)Lcom/novagrab/dl/RangeReader$HttpException;
+
+    move-result-object v0
 
     throw v0
 .end method
@@ -985,7 +1063,7 @@
         }
     .end annotation
 
-    .line 263
+    .line 297
     nop
 
     :goto_1
@@ -995,29 +1073,29 @@
 
     if-lez v2, :cond_22
 
-    .line 264
+    .line 298
     invoke-virtual {p0, p1, p2}, Ljava/io/InputStream;->skip(J)J
 
     move-result-wide v2
 
-    .line 265
+    .line 299
     cmp-long v0, v2, v0
 
     if-gtz v0, :cond_20
 
-    .line 266
+    .line 300
     invoke-virtual {p0}, Ljava/io/InputStream;->read()I
 
     move-result v0
 
     if-ltz v0, :cond_18
 
-    .line 269
+    .line 303
     const-wide/16 v2, 0x1
 
     goto :goto_20
 
-    .line 267
+    .line 301
     :cond_18
     new-instance p0, Ljava/io/IOException;
 
@@ -1027,15 +1105,15 @@
 
     throw p0
 
-    .line 271
+    .line 305
     :cond_20
     :goto_20
     sub-long/2addr p1, v2
 
-    .line 272
+    .line 306
     goto :goto_1
 
-    .line 273
+    .line 307
     :cond_22
     return-void
 .end method
