@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 68
+    .line 79
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 70
+    .line 81
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->prepared:Z
@@ -66,7 +66,7 @@
 
     if-eqz v0, :cond_7c
 
-    .line 71
+    .line 82
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -77,7 +77,7 @@
 
     move-result-object v0
 
-    .line 72
+    .line 83
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
@@ -118,7 +118,7 @@
 
     move-result-object v0
 
-    .line 73
+    .line 84
     iget-object v1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->src:Lcom/novagrab/dl/HttpSource;
@@ -170,11 +170,11 @@
 
     move-result-object v0
 
-    .line 71
+    .line 82
     # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
     invoke-static {v0}, Lcom/novagrab/ui/PlayerActivity;->access$500(Ljava/lang/String;)V
 
-    .line 74
+    .line 85
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     const/4 v1, 0x0
@@ -182,7 +182,7 @@
     # invokes: Lcom/novagrab/ui/PlayerActivity;->fail(ZII)V
     invoke-static {v0, v1, v1, v1}, Lcom/novagrab/ui/PlayerActivity;->access$600(Lcom/novagrab/ui/PlayerActivity;ZII)V
 
-    .line 76
+    .line 87
     :cond_7c
     return-void
 .end method

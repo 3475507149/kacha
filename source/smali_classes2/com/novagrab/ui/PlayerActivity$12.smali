@@ -3,7 +3,7 @@
 .source "PlayerActivity.java"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnCompletionListener;
+.implements Landroid/media/MediaPlayer$OnInfoListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 286
+    .line 381
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$12;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,30 +35,31 @@
 
 
 # virtual methods
-.method public onCompletion(Landroid/media/MediaPlayer;)V
-    .registers 2
+.method public onInfo(Landroid/media/MediaPlayer;II)Z
+    .registers 4
 
-    .line 288
+    .line 383
+    const/4 p1, 0x3
+
+    if-ne p2, p1, :cond_e
+
+    .line 384
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$12;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
-    # getter for: Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
-    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$900(Lcom/novagrab/ui/PlayerActivity;)Landroid/widget/MediaController;
+    const/4 p2, 0x1
 
-    move-result-object p1
+    # setter for: Lcom/novagrab/ui/PlayerActivity;->firstFrame:Z
+    invoke-static {p1, p2}, Lcom/novagrab/ui/PlayerActivity;->access$2002(Lcom/novagrab/ui/PlayerActivity;Z)Z
 
-    if-eqz p1, :cond_11
+    .line 385
+    const-string p1, "\u9996\u5e27\u5df2\u51fa (fallback)"
 
-    .line 289
-    iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$12;->this$0:Lcom/novagrab/ui/PlayerActivity;
+    # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$500(Ljava/lang/String;)V
 
-    # getter for: Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
-    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$900(Lcom/novagrab/ui/PlayerActivity;)Landroid/widget/MediaController;
+    .line 387
+    :cond_e
+    const/4 p1, 0x0
 
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/MediaController;->show()V
-
-    .line 291
-    :cond_11
-    return-void
+    return p1
 .end method

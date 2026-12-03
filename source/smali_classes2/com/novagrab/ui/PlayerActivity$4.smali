@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 130
+    .line 141
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$4;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 132
+    .line 143
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$4;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->fallback:Z
@@ -59,7 +59,7 @@
 
     goto :goto_32
 
-    .line 135
+    .line 146
     :cond_11
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$4;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
@@ -74,7 +74,7 @@
 
     if-eqz p1, :cond_27
 
-    .line 136
+    .line 147
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$4;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->ctrl:Landroid/widget/MediaController;
@@ -86,7 +86,7 @@
 
     goto :goto_31
 
-    .line 138
+    .line 149
     :cond_27
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$4;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
@@ -99,11 +99,11 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/MediaController;->show(I)V
 
-    .line 140
+    .line 151
     :goto_31
     return-void
 
-    .line 133
+    .line 144
     :cond_32
     :goto_32
     return-void
