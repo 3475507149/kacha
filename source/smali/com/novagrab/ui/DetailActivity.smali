@@ -712,7 +712,9 @@
 
     invoke-interface {v2, v9, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v2, "\u4e0b\u8f7d .m4a"
+    invoke-static {}, Lcom/novagrab/dl/AudioFmt;->downloadLabel()Ljava/lang/String;
+
+    move-result-object v2
 
     const v5, 0x7f010004
 
@@ -2735,6 +2737,8 @@
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
+    invoke-static {}, Lcom/novagrab/ui/AudioFmtPanel;->clear()V
+
     .line 423
     iget-object v0, p0, Lcom/novagrab/ui/DetailActivity;->audioNameViews:Ljava/util/Map;
 
@@ -2814,7 +2818,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, " \u6761\u97f3\u8f68\uff1a64K \u7701\u6d41\u91cf / 132K \u6807\u51c6 / 192K \u9ad8\u54c1\u8d28\u3002\u70b9\u4e00\u884c\u628a\u5b83\u8bbe\u4e3a\u5408\u5e76\u97f3\u8f68\uff0c\u70b9\u53f3\u4fa7\u300c\u4e0b\u8f7d .m4a\u300d\u53ea\u5b58\u97f3\u9891\u3002"
+    const-string v2, " \u6761\u97f3\u8f68\uff1a64K \u7701\u6d41\u91cf / 132K \u6807\u51c6 / 192K \u9ad8\u54c1\u8d28\u3002\u70b9\u4e00\u884c\u8bbe\u4e3a\u5408\u5e76\u97f3\u8f68\uff1b\u70b9\u53f3\u4fa7\u6309\u94ae\u53ea\u5b58\u97f3\u9891\uff0c\u5b58\u6210\u4ec0\u4e48\u683c\u5f0f\u5728\u4e0b\u9762\u300c\u5b58\u50a8\u683c\u5f0f\u300d\u91cc\u9009\u3002"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2823,6 +2827,10 @@
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    iget-object v0, p0, Lcom/novagrab/ui/DetailActivity;->audioBox:Landroid/widget/LinearLayout;
+
+    invoke-static {p0, v0}, Lcom/novagrab/ui/AudioFmtPanel;->install(Lcom/novagrab/ui/DetailActivity;Landroid/widget/LinearLayout;)V
 
     .line 434
     invoke-direct {p0}, Lcom/novagrab/ui/DetailActivity;->refreshAudioStyles()V
@@ -4607,7 +4615,9 @@
 
     if-eqz v1, :cond_1
 
-    const-string v1, ".m4a"
+    invoke-static {}, Lcom/novagrab/dl/AudioFmt;->ext()Ljava/lang/String;
+
+    move-result-object v1
 
     goto :goto_0
 
@@ -4653,6 +4663,38 @@
 
     .line 583
     invoke-virtual {v2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    return-void
+.end method
+
+.method onAudioFmt()V
+    .locals 3
+
+    invoke-direct {p0}, Lcom/novagrab/ui/DetailActivity;->updateSavePath()V
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "\u53ea\u8981\u97f3\u9891\uff08\u5b58 ."
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-static {}, Lcom/novagrab/dl/AudioFmt;->ext()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, "\uff09"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/novagrab/ui/DetailActivity;->onlyAudio:Landroid/widget/CheckBox;
+
+    invoke-virtual {v1, v0}, Landroid/widget/CheckBox;->setText(Ljava/lang/CharSequence;)V
 
     return-void
 .end method

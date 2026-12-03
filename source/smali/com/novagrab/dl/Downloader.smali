@@ -936,54 +936,67 @@
     iput-wide v11, p0, Lcom/novagrab/dl/Downloader;->audioDone:J
 
     .line 129
-    iput-object v10, p0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
+    invoke-static {}, Lcom/novagrab/dl/AudioFmt;->phaseText()Ljava/lang/String;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
 
     .line 130
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v1, p0, Lcom/novagrab/dl/Downloader;->ctx:Landroid/content/Context;
 
     iget-object v4, p0, Lcom/novagrab/dl/Downloader;->baseName:Ljava/lang/String;
 
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {}, Lcom/novagrab/dl/AudioFmt;->key()Ljava/lang/String;
 
-    const-string v4, ".m4a"
+    move-result-object v9
 
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v1, v6, v4, v9}, Lcom/novagrab/dl/AudioFmt;->publishAudio(Landroid/content/Context;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v9
+
+    const/4 v3, 0x0
+
+    invoke-static {v9, v3}, Lcom/novagrab/dl/AudioFmt;->pick(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v4
+
+    const/4 v3, 0x1
+
+    invoke-static {v9, v3}, Lcom/novagrab/dl/AudioFmt;->pick(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-direct {p0, v1, v3}, Lcom/novagrab/dl/Downloader;->uniqueName(Ljava/lang/String;Z)Ljava/lang/String;
+    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v1
 
-    .line 131
-    iget-object v3, p0, Lcom/novagrab/dl/Downloader;->ctx:Landroid/content/Context;
+    const/4 v3, 0x2
 
-    const-string v4, "audio/mp4"
+    invoke-static {v9, v3}, Lcom/novagrab/dl/AudioFmt;->pick(Ljava/lang/String;I)Ljava/lang/String;
 
-    invoke-static {v3, v6, v1, v4}, Lcom/novagrab/dl/MediaStoreSink;->publishDownload(Landroid/content/Context;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v10
+
+    const/4 v3, 0x3
+
+    invoke-static {v9, v3}, Lcom/novagrab/dl/AudioFmt;->pick(Ljava/lang/String;I)Ljava/lang/String;
 
     move-result-object v3
 
     .line 132
-    new-instance v4, Ljava/lang/StringBuilder;
+    new-instance v9, Ljava/lang/StringBuilder;
 
-    invoke-direct {v4, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v9, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    invoke-static {v11, v12}, Lcom/novagrab/core/Formats;->bytes(J)Ljava/lang/String;
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-direct {p0, v3, v1, v2}, Lcom/novagrab/dl/Downloader;->finish(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v1, v4, v2}, Lcom/novagrab/dl/Downloader;->finish(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)V
 
     filled-new-array {v5, v6, v7}, [Ljava/io/File;
 
