@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 111
+    .line 136
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$5;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,47 +38,59 @@
 .method public surfaceChanged(Landroid/view/SurfaceHolder;III)V
     .registers 5
 
-    .line 118
+    .line 144
     return-void
 .end method
 
 .method public surfaceCreated(Landroid/view/SurfaceHolder;)V
     .registers 3
 
-    .line 113
+    .line 138
+    const-string p1, "surfaceCreated"
+
+    # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$400(Ljava/lang/String;)V
+
+    .line 139
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$5;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     const/4 v0, 0x1
 
     # setter for: Lcom/novagrab/ui/PlayerActivity;->surfaceOk:Z
-    invoke-static {p1, v0}, Lcom/novagrab/ui/PlayerActivity;->access$702(Lcom/novagrab/ui/PlayerActivity;Z)Z
+    invoke-static {p1, v0}, Lcom/novagrab/ui/PlayerActivity;->access$902(Lcom/novagrab/ui/PlayerActivity;Z)Z
 
-    .line 114
+    .line 140
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$5;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # invokes: Lcom/novagrab/ui/PlayerActivity;->startPlayback()V
-    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$800(Lcom/novagrab/ui/PlayerActivity;)V
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$1000(Lcom/novagrab/ui/PlayerActivity;)V
 
-    .line 115
+    .line 141
     return-void
 .end method
 
 .method public surfaceDestroyed(Landroid/view/SurfaceHolder;)V
     .registers 3
 
-    .line 121
+    .line 147
+    const-string p1, "surfaceDestroyed"
+
+    # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$400(Ljava/lang/String;)V
+
+    .line 148
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$5;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     const/4 v0, 0x0
 
     # setter for: Lcom/novagrab/ui/PlayerActivity;->surfaceOk:Z
-    invoke-static {p1, v0}, Lcom/novagrab/ui/PlayerActivity;->access$702(Lcom/novagrab/ui/PlayerActivity;Z)Z
+    invoke-static {p1, v0}, Lcom/novagrab/ui/PlayerActivity;->access$902(Lcom/novagrab/ui/PlayerActivity;Z)Z
 
-    .line 122
+    .line 149
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$5;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-virtual {p1}, Lcom/novagrab/ui/PlayerActivity;->pause()V
 
-    .line 123
+    .line 150
     return-void
 .end method

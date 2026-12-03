@@ -44,18 +44,40 @@
 .method public close()V
     .registers 2
 
-    .line 51
+    .line 61
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/novagrab/dl/HttpSource;->closed:Z
 
-    .line 52
+    .line 62
     iget-object v0, p0, Lcom/novagrab/dl/HttpSource;->reader:Lcom/novagrab/dl/RangeReader;
 
     invoke-virtual {v0}, Lcom/novagrab/dl/RangeReader;->close()V
 
-    .line 53
+    .line 63
     return-void
+.end method
+
+.method public code()I
+    .registers 2
+
+    .line 28
+    iget-object v0, p0, Lcom/novagrab/dl/HttpSource;->reader:Lcom/novagrab/dl/RangeReader;
+
+    iget v0, v0, Lcom/novagrab/dl/RangeReader;->lastCode:I
+
+    return v0
+.end method
+
+.method public err()Ljava/lang/String;
+    .registers 2
+
+    .line 33
+    iget-object v0, p0, Lcom/novagrab/dl/HttpSource;->reader:Lcom/novagrab/dl/RangeReader;
+
+    iget-object v0, v0, Lcom/novagrab/dl/RangeReader;->lastErr:Ljava/lang/String;
+
+    return-object v0
 .end method
 
 .method public getSize()J
@@ -66,27 +88,27 @@
         }
     .end annotation
 
-    .line 33
+    .line 43
     iget-object v0, p0, Lcom/novagrab/dl/HttpSource;->reader:Lcom/novagrab/dl/RangeReader;
 
     invoke-virtual {v0}, Lcom/novagrab/dl/RangeReader;->size()J
 
     move-result-wide v0
 
-    .line 34
+    .line 44
     const-wide/16 v2, 0x0
 
     cmp-long v2, v0, v2
 
     if-lez v2, :cond_f
 
-    .line 37
+    .line 47
     iput-wide v0, p0, Lcom/novagrab/dl/HttpSource;->known:J
 
-    .line 38
+    .line 48
     return-wide v0
 
-    .line 35
+    .line 45
     :cond_f
     new-instance v0, Ljava/io/IOException;
 
@@ -100,7 +122,7 @@
 .method public knownSize()J
     .registers 3
 
-    .line 28
+    .line 38
     iget-wide v0, p0, Lcom/novagrab/dl/HttpSource;->known:J
 
     return-wide v0
@@ -127,17 +149,17 @@
         }
     .end annotation
 
-    .line 43
+    .line 53
     iget-boolean v0, p0, Lcom/novagrab/dl/HttpSource;->closed:Z
 
     if-eqz v0, :cond_6
 
-    .line 44
+    .line 54
     const/4 p1, -0x1
 
     return p1
 
-    .line 46
+    .line 56
     :cond_6
     iget-object v0, p0, Lcom/novagrab/dl/HttpSource;->reader:Lcom/novagrab/dl/RangeReader;
 

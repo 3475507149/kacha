@@ -3,7 +3,7 @@
 .source "PlayerActivity.java"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnErrorListener;
+.implements Landroid/media/MediaPlayer$OnInfoListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 207
+    .line 258
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$11;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,17 +35,31 @@
 
 
 # virtual methods
-.method public onError(Landroid/media/MediaPlayer;II)Z
+.method public onInfo(Landroid/media/MediaPlayer;II)Z
     .registers 4
 
-    .line 209
+    .line 260
+    const/4 p1, 0x3
+
+    if-ne p2, p1, :cond_e
+
+    .line 261
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$11;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
-    # invokes: Lcom/novagrab/ui/PlayerActivity;->showError(II)V
-    invoke-static {p1, p2, p3}, Lcom/novagrab/ui/PlayerActivity;->access$1100(Lcom/novagrab/ui/PlayerActivity;II)V
+    const/4 p2, 0x1
 
-    .line 210
-    const/4 p1, 0x1
+    # setter for: Lcom/novagrab/ui/PlayerActivity;->firstFrame:Z
+    invoke-static {p1, p2}, Lcom/novagrab/ui/PlayerActivity;->access$1502(Lcom/novagrab/ui/PlayerActivity;Z)Z
+
+    .line 262
+    const-string p1, "\u9996\u5e27\u5df2\u51fa (fallback)"
+
+    # invokes: Lcom/novagrab/ui/PlayerActivity;->L(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/novagrab/ui/PlayerActivity;->access$400(Ljava/lang/String;)V
+
+    .line 264
+    :cond_e
+    const/4 p1, 0x0
 
     return p1
 .end method

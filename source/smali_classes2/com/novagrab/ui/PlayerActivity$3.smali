@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
     .registers 2
 
-    .line 78
+    .line 96
     iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$3;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 80
+    .line 98
     iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$3;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-virtual {p1}, Lcom/novagrab/ui/PlayerActivity;->finish()V
 
-    .line 81
+    .line 99
     return-void
 .end method
