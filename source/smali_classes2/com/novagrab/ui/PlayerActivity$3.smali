@@ -1,4 +1,4 @@
-.class Lcom/novagrab/ui/PlayerActivity$1;
+.class Lcom/novagrab/ui/PlayerActivity$3;
 .super Ljava/lang/Object;
 .source "PlayerActivity.java"
 
@@ -23,10 +23,10 @@
 
 # direct methods
 .method constructor <init>(Lcom/novagrab/ui/PlayerActivity;)V
-    .locals 0
+    .registers 2
 
-    .line 36
-    iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
+    .line 78
+    iput-object p1, p0, Lcom/novagrab/ui/PlayerActivity$3;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,12 +36,13 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 0
+    .registers 2
 
-    .line 37
-    iget-object p0, p0, Lcom/novagrab/ui/PlayerActivity$1;->this$0:Lcom/novagrab/ui/PlayerActivity;
+    .line 80
+    iget-object p1, p0, Lcom/novagrab/ui/PlayerActivity$3;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
-    invoke-virtual {p0}, Lcom/novagrab/ui/PlayerActivity;->finish()V
+    invoke-virtual {p1}, Lcom/novagrab/ui/PlayerActivity;->finish()V
 
+    .line 81
     return-void
 .end method
