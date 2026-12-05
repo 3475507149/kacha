@@ -39,6 +39,18 @@
     .registers 8
 
     .line 292
+    invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoWidth()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoHeight()I
+
+    move-result v2
+
+    iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$7;->this$0:Lcom/novagrab/ui/PlayerActivity;
+
+    invoke-virtual {v0, v1, v2}, Lcom/novagrab/ui/PlayerActivity;->kachaFit(II)V
+
     iget-object v0, p0, Lcom/novagrab/ui/PlayerActivity$7;->this$0:Lcom/novagrab/ui/PlayerActivity;
 
     # getter for: Lcom/novagrab/ui/PlayerActivity;->ui:Landroid/os/Handler;

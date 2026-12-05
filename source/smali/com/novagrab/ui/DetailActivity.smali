@@ -796,6 +796,66 @@
     return-object p0
 .end method
 
+# 切换分集：拼一个 ?p=N 的链接，写回 input 再重新解析
+.method public kachaPage(I)V
+    .locals 3
+
+    :try_start_0
+    iget-object v0, p0, Lcom/novagrab/ui/DetailActivity;->result:Lcom/novagrab/core/GrabResult;
+
+    if-nez v0, :kacha_skip
+
+    iget-object v0, v0, Lcom/novagrab/core/GrabResult;->info:Lcom/novagrab/core/VideoInfo;
+
+    if-nez v0, :kacha_skip
+
+    iget-object v1, v0, Lcom/novagrab/core/VideoInfo;->bvid:Ljava/lang/String;
+
+    if-eqz v1, :kacha_skip
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :kacha_skip
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "https://www.bilibili.com/video/"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v0, v0, Lcom/novagrab/core/VideoInfo;->bvid:Ljava/lang/String;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, "?p="
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/novagrab/ui/DetailActivity;->input:Ljava/lang/String;
+
+    invoke-direct {p0}, Lcom/novagrab/ui/DetailActivity;->reparse()V
+    :kacha_skip
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    return-void
+.end method
+
 .method private bind()V
     .locals 4
 
@@ -2248,6 +2308,8 @@
 
 .method private render()V
     .locals 11
+
+    invoke-static {p0}, Lcom/novagrab/ui/PartRow;->attach(Landroid/app/Activity;)V
 
     .line 215
     iget-object v0, p0, Lcom/novagrab/ui/DetailActivity;->result:Lcom/novagrab/core/GrabResult;

@@ -70,3 +70,25 @@ sha256sum Kacha-5.0.0.apk                          # 和 Release 说明里的值
 - 构建依赖基线 APK 作为资源来源；没有它就只能靠 aapt2 重新编译资源，产物会有细微差异
 - 仓库里没有 Gradle 工程：这个项目的构建方式就是「反编译 → 改 → 重新打包」，不是常规 Android 项目
 - 在不同版本的 apktool 上重建，dex 字节可能不同（同一份 smali，不同的重组顺序），功能一致
+
+## 在 aarch64 上构建（没有 x86_64 aapt2 时）
+
+本机（手机上的 Ubuntu proot）是 aarch64，而 Android SDK build-tools 里的 `aapt2` /
+`zipalign` 都是 x86_64，proot 又没有 binfmt，所以 `apktool b` 跑不起来。
+这时用 `build/build2.py`，它不编译资源，只做三件事：
+
+1. `smali assemble` 把 `source/smali`、`source/smali_classes2` 分别汇编成
+   `classes.dex`、`classes2.dex`（用的是 [smali 3.x](https://github.com/baksmali/smali) 的 fat jar）
+2. 拿基线 `Kacha-5.2.5.apk` 的 res / resources.arsc / assets，替换两个 dex，
+   并在二进制 `AndroidManifest.xml` 里**等长**改写 `versionCode` / `versionName`
+   （`build/axml.py`；所以 versionName 必须是 5 个字符）
+3. `apksigner sign`（v1 + v2 + v3）
+
+`zipalign` 在 qemu 下会静默失败，脚本会跳过它：基线包所有条目都是 deflate 的，
+没有需要 4 字节/4K 对齐的 stored 条目（`resources.arsc`、`.so`），不影响安装和运行。
+
+```sh
+python3 build/build2.py --version-name 5.4.0 --version-code 78 \
+    --out Kacha-5.4.0.apk --keystore ~/kacha-v5.jks \
+    --ks-pass pass:****** --key-pass pass:******
+```
