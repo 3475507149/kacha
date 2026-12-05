@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/novagrab/ui/PartRow;->attach(Landroid/app/Activity;)V
+    value = Lcom/novagrab/ui/PartRow;->attach0(Landroid/app/Activity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,8 +26,13 @@
 # direct methods
 .method constructor <init>(Landroid/app/Activity;I)V
     .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 105
+    .line 164
     iput-object p1, p0, Lcom/novagrab/ui/PartRow$1;->val$act:Landroid/app/Activity;
 
     iput p2, p0, Lcom/novagrab/ui/PartRow$1;->val$page:I
@@ -40,65 +45,108 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 5
 
-    .line 108
+    .line 167
     :try_start_0
+    iget-object p1, p0, Lcom/novagrab/ui/PartRow$1;->val$act:Landroid/app/Activity;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u6b63\u5728\u5207\u5230 P"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/novagrab/ui/PartRow$1;->val$page:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    .line 168
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    .line 169
+    iget-object p1, p0, Lcom/novagrab/ui/PartRow$1;->val$act:Landroid/app/Activity;
+
+    instance-of v0, p1, Lcom/novagrab/ui/DetailActivity;
+
+    if-eqz v0, :cond_2d
+
+    .line 170
+    check-cast p1, Lcom/novagrab/ui/DetailActivity;
+
+    iget v0, p0, Lcom/novagrab/ui/PartRow$1;->val$page:I
+
+    invoke-virtual {p1, v0}, Lcom/novagrab/ui/DetailActivity;->kachaPage(I)V
+
+    goto :goto_36
+
+    .line 172
+    :cond_2d
+    const-string v0, "\u9009\u96c6: \u9875\u9762\u7c7b\u578b\u4e0d\u8ba4\u8bc6"
+
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    .line 173
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    :try_end_36
+    .catchall {:try_start_0 .. :try_end_36} :catchall_37
+
+    .line 177
+    :goto_36
+    goto :goto_54
+
+    .line 175
+    :catchall_37
+    move-exception p1
+
+    .line 176
     iget-object v0, p0, Lcom/novagrab/ui/PartRow$1;->val$act:Landroid/app/Activity;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\u6b63\u5728\u5207\u5230 P"
+    const-string v2, "\u9009\u96c6\u70b9\u51fb\u5931\u8d25 "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v2, p0, Lcom/novagrab/ui/PartRow$1;->val$page:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
     move-result-object v1
 
-    .line 109
-    const/4 v2, 0x0
+    # invokes: Lcom/novagrab/ui/PartRow;->brief(Ljava/lang/Throwable;)Ljava/lang/String;
+    invoke-static {p1}, Lcom/novagrab/ui/PartRow;->access$000(Ljava/lang/Throwable;)Ljava/lang/String;
 
-    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object p1
 
-    move-result-object v0
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    move-result-object p1
 
-    .line 110
-    iget-object v0, p0, Lcom/novagrab/ui/PartRow$1;->val$act:Landroid/app/Activity;
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    instance-of v1, v0, Lcom/novagrab/ui/DetailActivity;
+    move-result-object p1
 
-    if-nez v1, :cond_kacha
+    # invokes: Lcom/novagrab/ui/PartRow;->toast(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {v0, p1}, Lcom/novagrab/ui/PartRow;->access$100(Landroid/app/Activity;Ljava/lang/String;)V
 
-    return-void
-
-    .line 111
-    :cond_kacha
-    check-cast v0, Lcom/novagrab/ui/DetailActivity;
-
-    iget v1, p0, Lcom/novagrab/ui/PartRow$1;->val$page:I
-
-    .line 112
-    invoke-virtual {v0, v1}, Lcom/novagrab/ui/DetailActivity;->kachaPage(I)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 114
-    goto :goto_0
-
-    .line 113
-    :catchall_0
-    move-exception v0
-
-    .line 115
-    :goto_0
+    .line 178
+    :goto_54
     return-void
 .end method
