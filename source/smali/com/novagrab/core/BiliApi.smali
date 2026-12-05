@@ -2519,11 +2519,11 @@
     move-result-object v36
 
     .line 264
-    invoke-static {v6}, Lcom/novagrab/core/BiliApi;->https(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v6, v7}, Lcom/novagrab/ui/CdnFix;->url(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v45
 
-    invoke-static {v7}, Lcom/novagrab/core/BiliApi;->https(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v6}, Lcom/novagrab/ui/CdnFix;->url(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v46
 
@@ -2686,7 +2686,7 @@
 
     const/16 v43, 0x0
 
-    invoke-static {v7}, Lcom/novagrab/core/BiliApi;->https(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7}, Lcom/novagrab/ui/CdnFix;->keep(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v44
 
@@ -2965,7 +2965,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/novagrab/core/BiliApi;->https(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/novagrab/ui/CdnFix;->keep(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v24
 
@@ -3106,7 +3106,7 @@
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/novagrab/core/BiliApi;->https(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/novagrab/ui/CdnFix;->keep(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v24
 

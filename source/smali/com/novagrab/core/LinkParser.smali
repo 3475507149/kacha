@@ -15,7 +15,7 @@
 .method static constructor <clinit>()V
     .locals 21
 
-    const-string v0, "(?i)(https?://[^\\s\"\'<>\\[\\]{}\uff08\uff09()\u3010\u3011\u300c\u300d\u300e\u300f\u300a\u300b\uff0c\u3002\u3001\uff1b;\uff1a!\uff01?\uff1f|\\\\^`]+)"
+    const-string v0, "(?i)(https?://[^\\s\"\'<>\\[\\]{}\uff08\uff09()\u3010\u3011\u300c\u300d\u300e\u300f\u300a\u300b\uff0c\u3002\u3001\uff1b;\uff1a!\uff01\uff1f|\\\\^`]+)"
 
     .line 14
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -24,7 +24,7 @@
 
     sput-object v0, Lcom/novagrab/core/LinkParser;->URL:Ljava/util/regex/Pattern;
 
-    const-string v0, "(?i)(?:^|[\\s:\uff1a])((?:www\\.|m\\.|b23\\.tv|bilibili\\.com)[^\\s\"\'<>\uff08\uff09()\u3010\u3011\u300c\u300d\u300e\u300f\u300a\u300b\uff0c\u3002\u3001\uff1b;\uff1a!\uff01?\uff1f|\\\\^`]*)"
+    const-string v0, "(?i)(?:^|[\\s:\uff1a])((?:www\\.|m\\.|b23\\.tv|bilibili\\.com)[^\\s\"\'<>\uff08\uff09()\u3010\u3011\u300c\u300d\u300e\u300f\u300a\u300b\uff0c\u3002\u3001\uff1b;\uff1a!\uff01\uff1f|\\\\^`]*)"
 
     .line 16
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;

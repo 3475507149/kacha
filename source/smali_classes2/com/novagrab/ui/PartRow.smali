@@ -481,14 +481,14 @@
 
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 115
+    .line 117
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v9, -0x2
 
     invoke-direct {v7, v9, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 118
+    .line 120
     const/4 v9, 0x6
 
     invoke-static {v6, v9}, Lcom/novagrab/ui/PartRow;->dp(FI)I
@@ -497,7 +497,7 @@
 
     iput v11, v7, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 119
+    .line 121
     invoke-virtual {v13, v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 87
@@ -515,7 +515,7 @@
 
     goto/16 :goto_cd
 
-    .line 122
+    .line 124
     :cond_196
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -525,7 +525,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 125
+    .line 127
     const/4 v1, 0x6
 
     invoke-static {v6, v1}, Lcom/novagrab/ui/PartRow;->dp(FI)I
@@ -534,7 +534,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 126
+    .line 128
     invoke-virtual {v5, v4}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v1
@@ -543,7 +543,7 @@
     :try_end_1ab
     .catchall {:try_start_121 .. :try_end_1ab} :catchall_1ad
 
-    .line 128
+    .line 130
     goto :goto_1ae
 
     .line 59
@@ -551,11 +551,11 @@
     :goto_1ac
     return-void
 
-    .line 127
+    .line 129
     :catchall_1ad
     move-exception v0
 
-    .line 129
+    .line 131
     :goto_1ae
     return-void
 .end method
@@ -563,22 +563,22 @@
 .method private static cut(Ljava/lang/String;I)Ljava/lang/String;
     .registers 4
 
-    .line 138
+    .line 140
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 139
+    .line 141
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-gt v0, p1, :cond_b
 
-    .line 140
+    .line 142
     return-object p0
 
-    .line 142
+    .line 144
     :cond_b
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -610,7 +610,7 @@
 .method private static dp(FI)I
     .registers 2
 
-    .line 146
+    .line 148
     int-to-float p1, p1
 
     mul-float/2addr p0, p1
@@ -630,7 +630,7 @@
         }
     .end annotation
 
-    .line 132
+    .line 134
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -639,12 +639,12 @@
 
     move-result-object p1
 
-    .line 133
+    .line 135
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 134
+    .line 136
     invoke-virtual {p1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -655,22 +655,22 @@
 .method private static findDanmakuSection(Landroid/view/View;)Landroid/view/View;
     .registers 3
 
-    .line 162
+    .line 164
     const-string v0, "\u5f39\u5e55"
 
     invoke-static {p0, v0}, Lcom/novagrab/ui/PartRow;->findText(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object p0
 
-    .line 163
+    .line 165
     const/4 v0, 0x0
 
     if-nez p0, :cond_a
 
-    .line 164
+    .line 166
     return-object v0
 
-    .line 166
+    .line 168
     :cond_a
     invoke-virtual {p0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
 
@@ -678,13 +678,13 @@
 
     check-cast p0, Landroid/view/View;
 
-    .line 167
+    .line 169
     if-nez p0, :cond_13
 
-    .line 168
+    .line 170
     return-object v0
 
-    .line 170
+    .line 172
     :cond_13
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -692,7 +692,7 @@
 
     check-cast p0, Landroid/view/View;
 
-    .line 171
+    .line 173
     if-eqz p0, :cond_25
 
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -705,11 +705,11 @@
 
     goto :goto_25
 
-    .line 174
+    .line 176
     :cond_24
     return-object p0
 
-    .line 172
+    .line 174
     :cond_25
     :goto_25
     return-object v0
@@ -718,12 +718,12 @@
 .method private static findText(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
     .registers 4
 
-    .line 178
+    .line 180
     instance-of v0, p0, Landroid/widget/TextView;
 
     if-eqz v0, :cond_14
 
-    .line 179
+    .line 181
     move-object v0, p0
 
     check-cast v0, Landroid/widget/TextView;
@@ -732,7 +732,7 @@
 
     move-result-object v1
 
-    .line 180
+    .line 182
     if-eqz v1, :cond_14
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->contentEquals(Ljava/lang/CharSequence;)Z
@@ -741,19 +741,19 @@
 
     if-eqz v1, :cond_14
 
-    .line 181
+    .line 183
     return-object v0
 
-    .line 184
+    .line 186
     :cond_14
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_2f
 
-    .line 185
+    .line 187
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 186
+    .line 188
     const/4 v0, 0x0
 
     :goto_1b
@@ -763,7 +763,7 @@
 
     if-ge v0, v1, :cond_2f
 
-    .line 187
+    .line 189
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
@@ -772,19 +772,19 @@
 
     move-result-object v1
 
-    .line 188
+    .line 190
     if-eqz v1, :cond_2c
 
-    .line 189
+    .line 191
     return-object v1
 
-    .line 186
+    .line 188
     :cond_2c
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1b
 
-    .line 193
+    .line 195
     :cond_2f
     const/4 p0, 0x0
 
@@ -794,31 +794,31 @@
 .method private static round(IIII)Landroid/graphics/drawable/GradientDrawable;
     .registers 6
 
-    .line 150
+    .line 152
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 151
+    .line 153
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 152
+    .line 154
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 153
+    .line 155
     int-to-float p0, p3
 
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 154
+    .line 156
     if-lez p1, :cond_15
 
-    .line 155
+    .line 157
     invoke-virtual {v0, p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 157
+    .line 159
     :cond_15
     return-object v0
 .end method
