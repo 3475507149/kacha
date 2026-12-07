@@ -972,6 +972,10 @@
 
     invoke-static {v1}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Lcom/novagrab/dl/Downloader;->pushFmtPct(I)V
+
     .line 130
     iget-object v1, p0, Lcom/novagrab/dl/Downloader;->ctx:Landroid/content/Context;
 
@@ -2150,6 +2154,8 @@
     move-result-object v1
 
     iput-object v1, v0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
+
+    invoke-static {v1}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
     iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
 
