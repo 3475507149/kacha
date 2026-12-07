@@ -63,7 +63,7 @@
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     :cond_0
-    const-string v0, "-- attachBaseContext ok"
+    const-string v0, "-- attachBaseContext ok v5.7.7"
 
     invoke-static {v0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
 

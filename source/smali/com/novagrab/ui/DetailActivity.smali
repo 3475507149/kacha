@@ -3532,6 +3532,11 @@
 
     .line 698
     :cond_6
+    # 卡片最后一行带上版本号，装没装上新包一眼能看出来
+    const-string v1, "\n\u7248\u672c v5.7.7"
+
+    invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
     iget-object v1, v0, Lcom/novagrab/ui/DetailActivity;->pgDetail:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
