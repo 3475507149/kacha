@@ -562,7 +562,7 @@
 
     invoke-virtual {v7, v10, v11}, Lcom/novagrab/core/Progress;->reset(J)V
 
-    invoke-virtual {v0}, Lcom/novagrab/dl/Downloader;->spdReset()V
+    invoke-direct {v0}, Lcom/novagrab/dl/Downloader;->spdReset()V
 
     goto :goto_5
 
@@ -575,7 +575,7 @@
 
     invoke-virtual {v7, v10, v11}, Lcom/novagrab/core/Progress;->reset(J)V
 
-    invoke-virtual {v0}, Lcom/novagrab/dl/Downloader;->spdReset()V
+    invoke-direct {v0}, Lcom/novagrab/dl/Downloader;->spdReset()V
 
     .line 253
     :goto_5
@@ -1576,70 +1576,55 @@
 .method private spdSample(J)V
     .locals 10
 
-    # 用「这一秒里多了多少字节」直接算速度，>=200ms 采一次，再取 3/4 平滑
+    # 用「这一段时间里多了多少字节」直接算速度，>=200ms 采一次，再按 3/4 平滑。
+    # 全部用 long 加减乘除，不用移位（移位要 int 寄存器，上一版就是这里被校验器拒了）
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    move-result-wide v0
 
-    move-result-wide v8
-
-    iget-wide v0, p0, Lcom/novagrab/dl/Downloader;->spdMs:J
-
-    const-wide/16 v2, 0x0
-
-    cmp-long v4, v0, v2
-
-    if-nez v4, :init_smpl
-
-    sub-long v2, v8, v0
-
-    const-wide/16 v4, 0xc8
-
+    iget-wide v2, p0, Lcom/novagrab/dl/Downloader;->spdMs:J
+    const-wide/16 v4, 0x0
     cmp-long v6, v2, v4
+    if-eqz v6, :smpl_have
 
-    if-gez v6, :done_smpl
+    # 第一次采样：只记基准点，不算速度
+    iput-wide p1, p0, Lcom/novagrab/dl/Downloader;->spdBytes:J
+    iput-wide v0, p0, Lcom/novagrab/dl/Downloader;->spdMs:J
+    return-void
 
-    iget-wide v4, p0, Lcom/novagrab/dl/Downloader;->spdBytes:J
+    :smpl_have
+    sub-long v4, v0, v2
+    const-wide/16 v6, 0xc8
+    cmp-long v8, v4, v6
+    if-ltz v8, :smpl_skip       # if-ltz = 小于 0 才跳：不到 200ms 先不算
 
-    sub-long v4, p1, v4
-
+    iget-wide v2, p0, Lcom/novagrab/dl/Downloader;->spdBytes:J
+    sub-long v2, p1, v2
     const-wide/16 v6, 0x3e8
+    mul-long/2addr v2, v6
+    div-long/2addr v2, v4      # v2 = 字节/秒
 
-    mul-long/2addr v4, v6
+    const-string v8, "spd"
+    invoke-static {v8, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
 
-    div-long/2addr v4, v2
-
-    const-string v3, "spd"
-
-    invoke-static {v3, v4, v5}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
-
-    iget-wide v2, p0, Lcom/novagrab/dl/Downloader;->spdEma:J
-
+    iget-wide v4, p0, Lcom/novagrab/dl/Downloader;->spdEma:J
     const-wide/16 v6, 0x0
-
-    cmp-long v0, v2, v6
-
-    if-lez v0, :spd_raw
+    cmp-long v8, v4, v6
+    if-gtz v8, :smpl_store     # if-gtz = 大于 0 才跳：还没有平滑值就直接用这次的
 
     const-wide/16 v6, 0x3
+    mul-long/2addr v4, v6
+    add-long/2addr v4, v2
+    const-wide/16 v6, 0x4
+    div-long/2addr v4, v6
+    move-wide v2, v4
 
-    mul-long/2addr v2, v6
-
-    add-long/2addr v2, v4
-
-    const-wide/16 v6, 0x2
-
-    shr-long/2addr v2, v6
-
-    move-wide v4, v2
-
-    :spd_raw
-    iput-wide v4, p0, Lcom/novagrab/dl/Downloader;->spdEma:J
-
-    :init_smpl
+    :smpl_store
+    iput-wide v2, p0, Lcom/novagrab/dl/Downloader;->spdEma:J
     iput-wide p1, p0, Lcom/novagrab/dl/Downloader;->spdBytes:J
+    iput-wide v0, p0, Lcom/novagrab/dl/Downloader;->spdMs:J
+    return-void
 
-    iput-wide v8, p0, Lcom/novagrab/dl/Downloader;->spdMs:J
-
-    :done_smpl
+    :smpl_skip
     return-void
 .end method
 
@@ -1660,9 +1645,9 @@
 
     invoke-static {v0, v1}, Lcom/novagrab/core/Formats;->speed(J)Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v0
 
-    return-object p0
+    return-object v0
 .end method
 
 
@@ -1729,7 +1714,7 @@
     invoke-virtual/range {v4 .. v10}, Lcom/novagrab/core/Progress;->update(JJJ)V
 
     # 顺带用同一份 done 采样速度，界面读的是 speedText()
-    invoke-virtual {p0, v5, v6}, Lcom/novagrab/dl/Downloader;->spdSample(J)V
+    invoke-direct {p0, v5, v6}, Lcom/novagrab/dl/Downloader;->spdSample(J)V
 
     return-void
 .end method
@@ -2109,7 +2094,7 @@
 
     invoke-virtual {v1, v2, v3}, Lcom/novagrab/core/Progress;->reset(J)V
 
-    invoke-virtual {v0}, Lcom/novagrab/dl/Downloader;->spdReset()V
+    invoke-direct {v0}, Lcom/novagrab/dl/Downloader;->spdReset()V
 
     iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
 
