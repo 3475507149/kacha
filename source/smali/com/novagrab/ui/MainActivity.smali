@@ -316,8 +316,9 @@
 .end method
 
 .method private addClear()V
-    .locals 10
+    .locals 11
 
+    :try_start_ui
     iget-object v0, p0, Lcom/novagrab/ui/MainActivity;->input:Landroid/widget/EditText;
 
     if-nez v0, :cond_a
@@ -417,9 +418,7 @@
 
     const/high16 v2, 0x41800000
 
-    const/4 v10, 0x0
-
-    invoke-virtual {v5, v10, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
     const v2, -0x565c3c
 
@@ -459,7 +458,17 @@
 
     invoke-virtual {v1, v4, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
 
+    :try_end_ui
+    goto :ui_done
+
+    :catch_ui
+    move-exception v0
+
+    :ui_done
     return-void
+
+    .catchall {:try_start_ui .. :try_end_ui} :catch_ui
+
 .end method
 
 .method private handleIntent(Landroid/content/Intent;)V
