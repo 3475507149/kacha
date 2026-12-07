@@ -1547,7 +1547,7 @@
 .end method
 
 .method private recomputeOverall()V
-    .locals 11
+    .locals 12
 
     .line 289
     iget-wide v0, p0, Lcom/novagrab/dl/Downloader;->videoTotal:J
@@ -1585,12 +1585,22 @@
     add-long v5, v0, v2
 
     .line 291
-    iget-object v0, p0, Lcom/novagrab/dl/Downloader;->overall:Lcom/novagrab/core/Progress;
-
-    invoke-virtual {v0, v7, v8}, Lcom/novagrab/core/Progress;->reset(J)V
-
-    .line 292
+    # 原来每次刷新都 reset，速度和剩余时间会被清零，界面上一直显示「—」
+    # 只有总大小变了（换轨道/刚拿到 Content-Length）才重置，平时只喂进度
     iget-object v4, p0, Lcom/novagrab/dl/Downloader;->overall:Lcom/novagrab/core/Progress;
+
+    invoke-virtual {v4}, Lcom/novagrab/core/Progress;->total()J
+
+    move-result-wide v9
+
+    cmp-long v11, v9, v7
+
+    if-nez v11, :no_reset
+
+    invoke-virtual {v4, v7, v8}, Lcom/novagrab/core/Progress;->reset(J)V
+
+    :no_reset
+    .line 292
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -1956,7 +1966,7 @@
 .end method
 
 .method public static push(Ljava/lang/String;)V
-    .registers 3
+    .registers 5
 
     # 转换/写入阶段没有下载回调，靠这个把当前阶段推给界面
     sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
@@ -1968,6 +1978,13 @@
     const/4 v1, -0x1
 
     iput v1, v0, Lcom/novagrab/dl/Downloader;->stagePct:I
+
+    # 进了新阶段，速度/剩余不再是从下载阶段带过来的旧数字
+    iget-object v1, v0, Lcom/novagrab/dl/Downloader;->overall:Lcom/novagrab/core/Progress;
+
+    const-wide/16 v2, 0x0
+
+    invoke-virtual {v1, v2, v3}, Lcom/novagrab/core/Progress;->reset(J)V
 
     iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
 

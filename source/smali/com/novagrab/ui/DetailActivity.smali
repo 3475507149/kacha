@@ -3345,17 +3345,29 @@
     .line 689
     :goto_0
     # 转换/写入阶段有自己的百分比，进度条和大号数字都跟着走，不然会一直停在 100%
+    # 负数是「没有阶段进度」的哨兵值，绝不能落到显示上（之前出现 -1%）
     invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->stagePct()I
 
     move-result v8
 
-    if-gez v8, :no_stage
+    if-ltz v8, :stage_on
 
+    goto :stage_off
+
+    :stage_on
     move v7, v8
 
     const/4 v15, 0x0
 
-    :no_stage
+    :stage_off
+    if-gez v7, :pct_zero
+
+    goto :pct_ok
+
+    :pct_zero
+    const/4 v7, 0x0
+
+    :pct_ok
     iget-object v8, v0, Lcom/novagrab/ui/DetailActivity;->pgBar:Landroid/widget/ProgressBar;
 
     invoke-virtual {v8, v7}, Landroid/widget/ProgressBar;->setProgress(I)V

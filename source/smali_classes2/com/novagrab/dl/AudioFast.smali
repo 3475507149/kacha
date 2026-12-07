@@ -605,6 +605,8 @@
 .method private static adtsTick(II)V
     .registers 6
 
+    if-lez p1, :done
+
     mul-int/lit8 v0, p0, 0x64
 
     div-int v0, v0, p1
@@ -659,6 +661,8 @@
     invoke-static {}, Lcom/novagrab/dl/AudioFast;->timeUp()V
 
     :tick_pct
+    if-lez p1, :tick_done
+
     mul-int/lit8 v5, p0, 0x64
 
     div-int v5, v5, p1
