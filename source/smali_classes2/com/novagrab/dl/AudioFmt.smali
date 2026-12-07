@@ -3515,6 +3515,29 @@
 .end method
 
 .method private static writeAdts(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    :try_start_0
+    invoke-static {p0, p1, p2}, Lcom/novagrab/dl/AudioFast;->adts(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    invoke-static {p0, p1, p2}, Lcom/novagrab/dl/AudioFmt;->writeAdtsOld(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
+
+    return-void
+.end method
+
+.method private static writeAdtsOld(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
     .registers 11
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -3669,6 +3692,29 @@
 .end method
 
 .method private static writeWav(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    :try_start_0
+    invoke-static {p0, p1, p2}, Lcom/novagrab/dl/AudioFast;->wav(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    invoke-static {p0, p1, p2}, Lcom/novagrab/dl/AudioFmt;->writeWavOld(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
+
+    return-void
+.end method
+
+.method private static writeWavOld(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
     .registers 26
     .annotation system Ldalvik/annotation/Throws;
         value = {
