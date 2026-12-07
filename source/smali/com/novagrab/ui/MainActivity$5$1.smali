@@ -47,6 +47,8 @@
 .method public run()V
     .locals 4
 
+    :try_start_51
+
     .line 145
     iget-object v0, p0, Lcom/novagrab/ui/MainActivity$5$1;->this$1:Lcom/novagrab/ui/MainActivity$5;
 
@@ -100,5 +102,37 @@
 
     invoke-static {p0}, Lcom/novagrab/ui/MainActivity;->access$500(Lcom/novagrab/ui/MainActivity;)V
 
+    :try_end_51
+    goto :ret_51
+
+    # 解析成功但打开详情这一步出错时，记下栈并提示，不让整个 App 崩
+    :catch_51
+    move-exception v0
+
+    invoke-static {v0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/novagrab/CrashFile;->dump(Ljava/lang/String;)V
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
+
+    iget-object v1, p0, Lcom/novagrab/ui/MainActivity$5$1;->this$1:Lcom/novagrab/ui/MainActivity$5;
+
+    iget-object v1, v1, Lcom/novagrab/ui/MainActivity$5;->this$0:Lcom/novagrab/ui/MainActivity;
+
+    const-string v2, "\u89e3\u6790\u5b8c\u4e86\uff0c\u4f46\u6253\u5f00\u8be6\u60c5\u5931\u8d25\uff1a\u9519\u8bef\u5df2\u8bb0\u5230 Download/DSH-Go/kacha-crash.txt"
+
+    const/4 v3, 0x1
+
+    invoke-static {v1, v2, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+
+    :ret_51
     return-void
+
+    .catchall {:try_start_51 .. :try_end_51} :catch_51
 .end method

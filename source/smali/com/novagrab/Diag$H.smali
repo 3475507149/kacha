@@ -55,6 +55,9 @@
 
     move-result-object v0
 
+    # 顺手抄一份到 /sdcard/Download/DSH-Go/kacha-crash.txt（App 自己的目录外部读不到）
+    invoke-static {v0}, Lcom/novagrab/CrashFile;->dump(Ljava/lang/String;)V
+
     invoke-static {v0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0

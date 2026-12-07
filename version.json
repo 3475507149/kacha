@@ -1,5 +1,5 @@
 {
-  "version": "5.7.2",
-  "tag": "v5.7.2",
-  "notes": "· 音频转换（m4a→aac/wav）改成顺序大块读 + 1MB 缓冲写，几万次小系统调用降到个位数，转换明显变快\n· 转换失败时自动退回原来的写法，最差也是按 m4a 保存，不会丢文件"
+  "version": "5.7.3",
+  "tag": "v5.7.3",
+  "notes": "· 崩溃时把错误栈写到 Download/DSH-Go/kacha-crash.txt（以前只写 App 自己的目录，外部读不到）\n· 启动时把 diag.txt 抄一份成 Download/DSH-Go/kacha-diag.txt\n· 解析成功但打开详情出错时只弹提示，不再整个闪退"
 }

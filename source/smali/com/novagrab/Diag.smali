@@ -69,6 +69,9 @@
 
     invoke-static {}, Lcom/novagrab/Diag;->hook()V
 
+    # 启动时把 diag.txt 抄到 Download/DSH-Go/kacha-diag.txt，供外部查看
+    invoke-static {p0}, Lcom/novagrab/CrashFile;->mirror(Landroid/content/Context;)V
+
     return-void
 
     :catch_0
@@ -79,6 +82,9 @@
     invoke-static {v0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
 
     invoke-static {}, Lcom/novagrab/Diag;->hook()V
+
+    # 启动时把 diag.txt 抄到 Download/DSH-Go/kacha-diag.txt，供外部查看
+    invoke-static {p0}, Lcom/novagrab/CrashFile;->mirror(Landroid/content/Context;)V
 
     return-void
 .end method
