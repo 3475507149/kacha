@@ -2108,7 +2108,7 @@
     # 转换/写入阶段没有下载回调，靠这个把当前阶段推给界面
     sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
 
-    if-eqz v0, :push_have
+    if-nez v0, :push_have
 
     const-string v1, "push: current null"
 
@@ -2135,7 +2135,7 @@
 
     iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
 
-    if-nez v1, :done
+    if-eqz v1, :done
 
     invoke-interface {v1, v0}, Lcom/novagrab/dl/Downloader$Callback;->onProgress(Lcom/novagrab/dl/Downloader;)V
 
@@ -2149,7 +2149,7 @@
     # 阶段文字 + 数字百分比，例如「转换音频格式 37%」
     sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
 
-    if-nez v0, :done
+    if-eqz v0, :done
 
     iput p1, v0, Lcom/novagrab/dl/Downloader;->stagePct:I
 
@@ -2181,7 +2181,7 @@
 
     iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
 
-    if-nez v1, :done
+    if-eqz v1, :done
 
     invoke-interface {v1, v0}, Lcom/novagrab/dl/Downloader$Callback;->onProgress(Lcom/novagrab/dl/Downloader;)V
 
