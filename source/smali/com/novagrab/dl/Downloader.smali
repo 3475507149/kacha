@@ -163,6 +163,12 @@
     .line 71
     iput-object p9, p0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
 
+    sput-object p0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
+
+    const-string v0, "ctor"
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
+
     return-void
 .end method
 
@@ -817,6 +823,10 @@
     .locals 13
 
     sput-object p0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
+
+    const-string v0, "exec start"
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
     const-string v0, " "
 
@@ -1480,6 +1490,10 @@
 .method private finish(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
 
+    const-string v0, "finish"
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
+
     # 收尾后不再需要推进度，顺手放掉静态引用，别把 Activity 一直挂着
     const/4 v0, 0x0
 
@@ -2094,7 +2108,15 @@
     # 转换/写入阶段没有下载回调，靠这个把当前阶段推给界面
     sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
 
-    if-nez v0, :done
+    if-eqz v0, :push_have
+
+    const-string v1, "push: current null"
+
+    invoke-static {v1}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
+
+    return-void
+
+    :push_have
 
     iput-object p0, v0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
 
