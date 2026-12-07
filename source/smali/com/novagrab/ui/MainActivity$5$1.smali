@@ -45,7 +45,10 @@
 
 # virtual methods
 .method public run()V
-    .locals 4
+    .locals 5
+
+    # v4 固定保存 this（try 内的代码会用 p0 装别的对象，catch 里不能再读 p0）
+    move-object v4, p0
 
     :try_start_51
 
@@ -117,7 +120,7 @@
 
     invoke-static {v0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
 
-    iget-object v1, p0, Lcom/novagrab/ui/MainActivity$5$1;->this$1:Lcom/novagrab/ui/MainActivity$5;
+    iget-object v1, v4, Lcom/novagrab/ui/MainActivity$5$1;->this$1:Lcom/novagrab/ui/MainActivity$5;
 
     iget-object v1, v1, Lcom/novagrab/ui/MainActivity$5;->this$0:Lcom/novagrab/ui/MainActivity;
 

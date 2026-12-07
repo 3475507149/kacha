@@ -3515,7 +3515,7 @@
 .end method
 
 .method private static writeAdts(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
-    .registers 3
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -3692,7 +3692,7 @@
 .end method
 
 .method private static writeWav(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
-    .registers 3
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;

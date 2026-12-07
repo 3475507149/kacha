@@ -1,5 +1,1 @@
-{
-  "version": "5.7.3",
-  "tag": "v5.7.3",
-  "notes": "· 崩溃时把错误栈写到 Download/DSH-Go/kacha-crash.txt（以前只写 App 自己的目录，外部读不到）\n· 启动时把 diag.txt 抄一份成 Download/DSH-Go/kacha-diag.txt\n· 解析成功但打开详情出错时只弹提示，不再整个闪退"
-}
+{"version":"5.7.4","tag":"v5.7.4","notes":"· 修闪退：音频格式方法（AudioFmt.writeAdts/writeWav）寄存器冲突，打开详情页就崩\n· 修闪退：5.7.3 加的崩溃保护代码本身有同类问题\n· 再出错仍写 Download/DSH-Go/kacha-crash.txt 并弹提示"}
