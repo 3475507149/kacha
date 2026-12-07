@@ -8,6 +8,13 @@
 
 .field public static final DOWNLOAD_DIR:Ljava/lang/String;
 
+# 写入相册时的百分比（beginPublish 设总量，tickPublish 累加）
+.field private static pbarTotal:J
+
+.field private static pbarDone:J
+
+.field private static pbarPct:I
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -306,6 +313,8 @@
 
     if-lez v1, :cond_0
 
+    invoke-static {v1}, Lcom/novagrab/dl/MediaStoreSink;->tickPublish(I)V
+
     invoke-virtual {p5, p1, v2, v1}, Ljava/io/OutputStream;->write([BII)V
 
     goto :goto_0
@@ -502,6 +511,63 @@
     return-object p0
 .end method
 
+.method public static beginPublish(J)V
+    .registers 4
+
+    # 开始写入：记下总量，清掉上一次的计数
+    sput-wide p0, Lcom/novagrab/dl/MediaStoreSink;->pbarTotal:J
+
+    const-wide/16 v0, 0x0
+
+    sput-wide v0, Lcom/novagrab/dl/MediaStoreSink;->pbarDone:J
+
+    const/4 v0, -0x1
+
+    sput v0, Lcom/novagrab/dl/MediaStoreSink;->pbarPct:I
+
+    return-void
+.end method
+
+.method public static tickPublish(I)V
+    .registers 6
+
+    # 每拷一块就报一次百分比（没开始过就什么都不做，封面那种小文件不会刷屏）
+    sget-wide v0, Lcom/novagrab/dl/MediaStoreSink;->pbarTotal:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v4, v0, v2
+
+    if-lez v4, :ret
+
+    sget-wide v2, Lcom/novagrab/dl/MediaStoreSink;->pbarDone:J
+
+    int-to-long v4, p0
+
+    add-long/2addr v2, v4
+
+    sput-wide v2, Lcom/novagrab/dl/MediaStoreSink;->pbarDone:J
+
+    const-wide/16 v4, 0x64
+
+    mul-long/2addr v2, v4
+
+    div-long/2addr v2, v0
+
+    long-to-int v2, v2
+
+    sget v4, Lcom/novagrab/dl/MediaStoreSink;->pbarPct:I
+
+    if-ne v4, v2, :ret
+
+    sput v2, Lcom/novagrab/dl/MediaStoreSink;->pbarPct:I
+
+    invoke-static {v2}, Lcom/novagrab/dl/Downloader;->pushSavePct(I)V
+
+    :ret
+    return-void
+.end method
+
 .method public static publishDownload(Landroid/content/Context;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri;
     .locals 6
     .annotation system Ldalvik/annotation/Throws;
@@ -511,6 +577,12 @@
     .end annotation
 
     .line 30
+    invoke-virtual {p1}, Ljava/io/File;->length()J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Lcom/novagrab/dl/MediaStoreSink;->beginPublish(J)V
+
     sget-object v4, Landroid/provider/MediaStore$Downloads;->EXTERNAL_CONTENT_URI:Landroid/net/Uri;
 
     sget-object v5, Lcom/novagrab/dl/MediaStoreSink;->DOWNLOAD_DIR:Ljava/lang/String;

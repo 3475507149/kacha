@@ -126,6 +126,9 @@
     move v3, p0
 
     :goto_26
+    # 百分比变化时才推一次
+    invoke-static {v3, v0}, Lcom/novagrab/dl/AudioFast;->adtsTick(II)V
+
     if-ge v3, v0, :cond_54
 
     .line 46
@@ -576,6 +579,119 @@
     return-wide v6
 .end method
 
+.field private static volatile t0:J
+
+.field private static lastN:I
+
+.field private static lastPct:I
+
+.method public static resetClock()V
+    .registers 2
+
+    # 每次转换前清零：进度时钟、上次百分比
+    const-wide/16 v0, 0x0
+
+    sput-wide v0, Lcom/novagrab/dl/AudioFast;->t0:J
+
+    const/4 v0, -0x1
+
+    sput v0, Lcom/novagrab/dl/AudioFast;->lastN:I
+
+    sput v0, Lcom/novagrab/dl/AudioFast;->lastPct:I
+
+    return-void
+.end method
+
+.method private static adtsTick(II)V
+    .registers 6
+
+    mul-int/lit8 v0, p0, 0x64
+
+    div-int v0, v0, p1
+
+    sget v1, Lcom/novagrab/dl/AudioFast;->lastPct:I
+
+    if-ne v1, v0, :done
+
+    sput v0, Lcom/novagrab/dl/AudioFast;->lastPct:I
+
+    invoke-static {v0}, Lcom/novagrab/dl/Downloader;->pushFmtPct(I)V
+
+    :done
+    return-void
+.end method
+
+.method private static wavTick(II)V
+    .registers 10
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    # p0 = 已处理的帧，p1 = 总帧数
+    # 帧号变了就刷新计时；2 分钟没有一帧进展就认为卡死，抛错回退 .m4a
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    sget v2, Lcom/novagrab/dl/AudioFast;->lastN:I
+
+    if-eq v2, p0, :tick_same
+
+    sput p0, Lcom/novagrab/dl/AudioFast;->lastN:I
+
+    sput-wide v0, Lcom/novagrab/dl/AudioFast;->t0:J
+
+    goto :tick_pct
+
+    :tick_same
+    sget-wide v2, Lcom/novagrab/dl/AudioFast;->t0:J
+
+    sub-long v4, v0, v2
+
+    const-wide/32 v2, 0x1d4c0
+
+    cmp-long v6, v4, v2
+
+    if-lez v6, :tick_pct
+
+    invoke-static {}, Lcom/novagrab/dl/AudioFast;->timeUp()V
+
+    :tick_pct
+    mul-int/lit8 v5, p0, 0x64
+
+    div-int v5, v5, p1
+
+    sget v2, Lcom/novagrab/dl/AudioFast;->lastPct:I
+
+    if-ne v2, v5, :tick_done
+
+    sput v5, Lcom/novagrab/dl/AudioFast;->lastPct:I
+
+    invoke-static {v5}, Lcom/novagrab/dl/Downloader;->pushFmtPct(I)V
+
+    :tick_done
+    return-void
+.end method
+
+.method private static timeUp()V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    new-instance v0, Ljava/io/IOException;
+
+    const-string v1, "\u8f6c\u6362\u8d85\u65f6"
+
+    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
 .method private static put16([BII)V
     .registers 4
 
@@ -906,6 +1022,9 @@
     const-wide/16 v20, 0x0
 
     :goto_95
+    # 每帧报一次进度（内部每 32 帧才真的推），顺带查超时
+    invoke-static {v13, v3}, Lcom/novagrab/dl/AudioFast;->wavTick(II)V
+
     if-gt v13, v3, :cond_13f
 
     .line 100

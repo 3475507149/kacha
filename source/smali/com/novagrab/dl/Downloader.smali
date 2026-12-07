@@ -20,6 +20,9 @@
 
 .field public static final PHASE_VIDEO:Ljava/lang/String; = "\u89c6\u9891"
 
+# 当前正在跑的任务，给 AudioFmt/AudioFast 报阶段进度用（转换时界面不会一直停在 100%）
+.field public static volatile current:Lcom/novagrab/dl/Downloader;
+
 
 # instance fields
 .field private final audio:Lcom/novagrab/core/Quality;
@@ -46,6 +49,9 @@
 
 .field private volatile phase:Ljava/lang/String;
 
+# -1 = 没有分阶段进度（正常下载/合并），0..100 = 转换或写入阶段自己的百分比
+.field private volatile stagePct:I
+
 .field private final referer:Ljava/lang/String;
 
 .field private resultNote:Ljava/lang/String;
@@ -67,6 +73,10 @@
 
     .line 62
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/novagrab/dl/Downloader;->stagePct:I
 
     .line 50
     new-instance v0, Lcom/novagrab/core/RunGate;
@@ -794,6 +804,8 @@
 .method private execute()V
     .locals 13
 
+    sput-object p0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
+
     const-string v0, " "
 
     const-string v1, "\u5df2\u5408\u5e76 "
@@ -939,6 +951,8 @@
     invoke-static {}, Lcom/novagrab/dl/AudioFmt;->phaseText()Ljava/lang/String;
 
     move-result-object v1
+
+    invoke-static {v1}, Lcom/novagrab/dl/Downloader;->push(Ljava/lang/String;)V
 
     iput-object v1, p0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
 
@@ -1440,7 +1454,12 @@
 .end method
 
 .method private finish(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
+    .locals 1
+
+    # 收尾后不再需要推进度，顺手放掉静态引用，别把 Activity 一直挂着
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
 
     .line 200
     iput-object p3, p0, Lcom/novagrab/dl/Downloader;->resultNote:Ljava/lang/String;
@@ -1934,6 +1953,170 @@
     invoke-virtual {p0}, Lcom/novagrab/core/RunGate;->pause()V
 
     return-void
+.end method
+
+.method public static push(Ljava/lang/String;)V
+    .registers 3
+
+    # 转换/写入阶段没有下载回调，靠这个把当前阶段推给界面
+    sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
+
+    if-nez v0, :done
+
+    iput-object p0, v0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
+
+    const/4 v1, -0x1
+
+    iput v1, v0, Lcom/novagrab/dl/Downloader;->stagePct:I
+
+    iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
+
+    if-nez v1, :done
+
+    invoke-interface {v1, v0}, Lcom/novagrab/dl/Downloader$Callback;->onProgress(Lcom/novagrab/dl/Downloader;)V
+
+    :done
+    return-void
+.end method
+
+.method public static pushPct(Ljava/lang/String;I)V
+    .registers 6
+
+    # 阶段文字 + 数字百分比，例如「转换音频格式 37%」
+    sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
+
+    if-nez v0, :done
+
+    iput p1, v0, Lcom/novagrab/dl/Downloader;->stagePct:I
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "%"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    iput-object v1, v0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
+
+    iget-object v1, v0, Lcom/novagrab/dl/Downloader;->cb:Lcom/novagrab/dl/Downloader$Callback;
+
+    if-nez v1, :done
+
+    invoke-interface {v1, v0}, Lcom/novagrab/dl/Downloader$Callback;->onProgress(Lcom/novagrab/dl/Downloader;)V
+
+    :done
+    return-void
+.end method
+
+.method public static pushFmtPct(I)V
+    .registers 2
+
+    const-string v0, "\u8f6c\u6362\u97f3\u9891\u683c\u5f0f "
+
+    invoke-static {v0, p0}, Lcom/novagrab/dl/Downloader;->pushPct(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+.method public static pushSavePct(I)V
+    .registers 2
+
+    const-string v0, "\u5199\u5165\u76f8\u518c/\u4e0b\u8f7d\u76ee\u5f55 "
+
+    invoke-static {v0, p0}, Lcom/novagrab/dl/Downloader;->pushPct(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+.method public stagePct()I
+    .registers 2
+
+    iget v0, p0, Lcom/novagrab/dl/Downloader;->stagePct:I
+
+    return v0
+.end method
+
+.method public phaseTitle()Ljava/lang/String;
+    .registers 4
+
+    # 「正在」+阶段：下载是「正在下载音频」，转换是「正在转换音频格式 37%」
+    invoke-virtual {p0}, Lcom/novagrab/dl/Downloader;->phase()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "\u89c6\u9891"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_v
+
+    const-string v0, "\u6b63\u5728\u4e0b\u8f7d\u89c6\u9891"
+
+    return-object v0
+
+    :cond_v
+    const-string v1, "\u97f3\u9891"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a
+
+    const-string v0, "\u6b63\u5728\u4e0b\u8f7d\u97f3\u9891"
+
+    return-object v0
+
+    :cond_a
+    const-string v1, "\u5408\u5e76"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_m
+
+    const-string v0, "\u6b63\u5728\u5408\u5e76\u97f3\u89c6\u9891"
+
+    return-object v0
+
+    :cond_m
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u6b63\u5728"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method
 
 .method public phase()Ljava/lang/String;

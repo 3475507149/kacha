@@ -1554,6 +1554,9 @@
     move-result-object p3
 
     .line 123
+    # 每次转换重新计时（AudioFast 用它判断有没有超过 5 分钟）
+    invoke-static {}, Lcom/novagrab/dl/AudioFast;->resetClock()V
+
     const-string v0, ""
 
     .line 124
@@ -1663,6 +1666,10 @@
     move-result-object p2
 
     .line 135
+    const-string v2, "\u5199\u5165\u76f8\u518c/\u4e0b\u8f7d\u76ee\u5f55"
+
+    invoke-static {v2}, Lcom/novagrab/dl/Downloader;->push(Ljava/lang/String;)V
+
     invoke-static {p3}, Lcom/novagrab/dl/AudioFmt;->mime(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p3

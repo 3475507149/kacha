@@ -3275,24 +3275,12 @@
     move-object/from16 v0, p0
 
     .line 683
-    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->phase()Ljava/lang/String;
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->phaseTitle()Ljava/lang/String;
 
     move-result-object v1
 
     .line 684
     iget-object v2, v0, Lcom/novagrab/ui/DetailActivity;->pgPhase:Landroid/widget/TextView;
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v4, "\u6b63\u5728"
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -3356,6 +3344,18 @@
 
     .line 689
     :goto_0
+    # 转换/写入阶段有自己的百分比，进度条和大号数字都跟着走，不然会一直停在 100%
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->stagePct()I
+
+    move-result v8
+
+    if-gez v8, :no_stage
+
+    move v7, v8
+
+    const/4 v15, 0x0
+
+    :no_stage
     iget-object v8, v0, Lcom/novagrab/ui/DetailActivity;->pgBar:Landroid/widget/ProgressBar;
 
     invoke-virtual {v8, v7}, Landroid/widget/ProgressBar;->setProgress(I)V
@@ -4679,7 +4679,20 @@
 
     if-eqz v1, :cond_1
 
+    # 只要音频：预览里要带点号和扩展名（.wav），不然会显示 Apexwav
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "."
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
     invoke-static {}, Lcom/novagrab/dl/AudioFmt;->ext()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
