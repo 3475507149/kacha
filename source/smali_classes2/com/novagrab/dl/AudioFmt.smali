@@ -523,6 +523,10 @@
         }
     .end annotation
 
+    const-string v0, "convert enter"
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
+
     .line 144
     const-string v0, "m4a"
 
@@ -547,6 +551,10 @@
     invoke-static {p0}, Lcom/novagrab/dl/AudioFmt;->parse(Ljava/io/File;)Lcom/novagrab/dl/AudioFmt$Frag;
 
     move-result-object v0
+
+    const-string v2, "parse ok"
+
+    invoke-static {v2}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
     .line 146
     if-eqz v0, :cond_98
@@ -3706,10 +3714,18 @@
         }
     .end annotation
 
+    const-string v0, "wav begin"
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
+
     :try_start_0
     invoke-static {p0, p1, p2}, Lcom/novagrab/dl/AudioFast;->wav(Ljava/io/File;Ljava/io/File;Lcom/novagrab/dl/AudioFmt$Frag;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const-string v0, "wav done"
+
+    invoke-static {v0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
     return-void
 

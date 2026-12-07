@@ -63,7 +63,7 @@
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     :cond_0
-    const-string v0, "-- attachBaseContext ok v5.8.0"
+    const-string v0, "-- attachBaseContext ok v5.8.1"
 
     invoke-static {v0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
 
@@ -316,6 +316,68 @@
 
     return-void
 .end method
+
+.method public static mk(Ljava/lang/String;)V
+    .locals 4
+
+    # 关键节点即时落盘：不用重启 App 也能看到跑到哪一步了
+    invoke-static {p0}, Lcom/novagrab/Diag;->log(Ljava/lang/String;)V
+
+    :try_start_0
+    new-instance v0, Ljava/io/File;
+
+    const-string v1, "/sdcard/Download/DSH-Go/kacha-live.txt"
+
+    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    new-instance v1, Ljava/io/FileOutputStream;
+
+    const/4 v2, 0x1
+
+    invoke-direct {v1, v0, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v2, " "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, "\n"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->getBytes()[B
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/io/FileOutputStream;->write([B)V
+
+    invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception v0
+
+    return-void
+.end method
+
 
 .method private static write(Ljava/lang/String;)V
     .locals 4

@@ -968,6 +968,10 @@
 
     iput-object v1, p0, Lcom/novagrab/dl/Downloader;->phase:Ljava/lang/String;
 
+    const-string v1, "conv begin"
+
+    invoke-static {v1}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
+
     .line 130
     iget-object v1, p0, Lcom/novagrab/dl/Downloader;->ctx:Landroid/content/Context;
 
@@ -980,6 +984,10 @@
     invoke-static {v1, v6, v4, v9}, Lcom/novagrab/dl/AudioFmt;->publishAudio(Landroid/content/Context;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
+
+    const-string v1, "conv done"
+
+    invoke-static {v1}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
     const/4 v3, 0x0
 
@@ -1584,7 +1592,7 @@
     iget-wide v2, p0, Lcom/novagrab/dl/Downloader;->spdMs:J
     const-wide/16 v4, 0x0
     cmp-long v6, v2, v4
-    if-eqz v6, :smpl_have
+    if-nez v6, :smpl_have      # if-nez = 不等于 0 才跳：已有基准点就去算速度
 
     # 第一次采样：只记基准点，不算速度
     iput-wide p1, p0, Lcom/novagrab/dl/Downloader;->spdBytes:J
@@ -2075,6 +2083,9 @@
 
 .method public static push(Ljava/lang/String;)V
     .registers 5
+
+    # 阶段切换先留个痕，卡住时能看出走到哪
+    invoke-static {p0}, Lcom/novagrab/Diag;->mk(Ljava/lang/String;)V
 
     # 转换/写入阶段没有下载回调，靠这个把当前阶段推给界面
     sget-object v0, Lcom/novagrab/dl/Downloader;->current:Lcom/novagrab/dl/Downloader;
