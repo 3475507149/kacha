@@ -18,5 +18,5 @@ usesFramework:
   tag: null
 version: 2.7.0-dirty
 versionInfo:
-  versionCode: '84'
-  versionName: 5.6.0
+  versionCode: '85'
+  versionName: 5.7.0

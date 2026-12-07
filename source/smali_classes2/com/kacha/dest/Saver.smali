@@ -35,15 +35,15 @@
 .method static brief(Ljava/lang/Throwable;)Ljava/lang/String;
     .registers 3
 
-    .line 198
+    .line 229
     if-nez p0, :cond_5
 
-    .line 199
+    .line 230
     const-string p0, "\u672a\u77e5\u9519\u8bef"
 
     return-object p0
 
-    .line 201
+    .line 232
     :cond_5
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -53,12 +53,12 @@
 
     move-result-object v0
 
-    .line 202
+    .line 233
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 203
+    .line 234
     if-eqz p0, :cond_30
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -67,7 +67,7 @@
 
     if-lez v1, :cond_30
 
-    .line 204
+    .line 235
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -90,7 +90,7 @@
 
     move-result-object v0
 
-    .line 206
+    .line 237
     :cond_30
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -148,117 +148,165 @@
         }
     .end annotation
 
-    .line 160
-    nop
-
     .line 161
-    nop
+    invoke-static {p0, p1}, Lcom/kacha/dest/Saver;->realPath(Landroid/content/ContentResolver;Landroid/net/Uri;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 162
+    if-eqz v0, :cond_20
 
     .line 163
+    new-instance v1, Ljava/io/File;
+
+    invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 165
+    :try_start_b
+    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    invoke-virtual {v1, p2}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    invoke-virtual {p2}, Ljava/io/File;->isFile()Z
+
+    move-result v0
+    :try_end_1b
+    .catchall {:try_start_b .. :try_end_1b} :catchall_1f
+
+    if-eqz v0, :cond_1e
+
+    .line 166
+    return-void
+
+    .line 169
+    :cond_1e
+    goto :goto_20
+
+    .line 168
+    :catchall_1f
+    move-exception v0
+
+    .line 171
+    :cond_20
+    :goto_20
+    nop
+
+    .line 172
+    nop
+
+    .line 174
     const/4 v0, 0x0
 
-    :try_start_3
+    :try_start_23
     invoke-virtual {p0, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
 
     move-result-object p0
-    :try_end_7
-    .catchall {:try_start_3 .. :try_end_7} :catchall_3c
+    :try_end_27
+    .catchall {:try_start_23 .. :try_end_27} :catchall_5c
 
-    .line 164
-    if-eqz p0, :cond_34
+    .line 175
+    if-eqz p0, :cond_54
 
-    .line 167
-    :try_start_9
+    .line 178
+    :try_start_29
     new-instance p1, Ljava/io/FileOutputStream;
 
     invoke-direct {p1, p2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-    :try_end_e
-    .catchall {:try_start_9 .. :try_end_e} :catchall_32
+    :try_end_2e
+    .catchall {:try_start_29 .. :try_end_2e} :catchall_52
 
-    .line 168
-    const/high16 p2, 0x40000
+    .line 179
+    const/high16 p2, 0x100000
 
-    :try_start_10
+    :try_start_30
     new-array p2, p2, [B
 
-    .line 170
-    :goto_12
+    .line 181
+    :goto_32
     invoke-virtual {p0, p2}, Ljava/io/InputStream;->read([B)I
 
     move-result v0
 
-    if-lez v0, :cond_1d
+    if-lez v0, :cond_3d
 
-    .line 171
+    .line 182
     const/4 v1, 0x0
 
     invoke-virtual {p1, p2, v1, v0}, Ljava/io/OutputStream;->write([BII)V
 
-    goto :goto_12
-
-    .line 173
-    :cond_1d
-    invoke-virtual {p1}, Ljava/io/OutputStream;->flush()V
-    :try_end_20
-    .catchall {:try_start_10 .. :try_end_20} :catchall_2f
-
-    .line 175
-    nop
-
-    .line 177
-    :try_start_21
-    invoke-virtual {p1}, Ljava/io/OutputStream;->close()V
-    :try_end_24
-    .catchall {:try_start_21 .. :try_end_24} :catchall_25
-
-    .line 179
-    goto :goto_26
-
-    .line 178
-    :catchall_25
-    move-exception p1
-
-    .line 181
-    :goto_26
-    if-eqz p0, :cond_2e
-
-    .line 183
-    :try_start_28
-    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
-    :try_end_2b
-    .catchall {:try_start_28 .. :try_end_2b} :catchall_2c
-
-    .line 185
-    :goto_2b
-    goto :goto_2e
+    goto :goto_32
 
     .line 184
-    :catchall_2c
-    move-exception p0
+    :cond_3d
+    invoke-virtual {p1}, Ljava/io/OutputStream;->flush()V
+    :try_end_40
+    .catchall {:try_start_30 .. :try_end_40} :catchall_4f
 
-    goto :goto_2b
+    .line 186
+    nop
 
     .line 188
-    :cond_2e
-    :goto_2e
+    :try_start_41
+    invoke-virtual {p1}, Ljava/io/OutputStream;->close()V
+    :try_end_44
+    .catchall {:try_start_41 .. :try_end_44} :catchall_45
+
+    .line 190
+    goto :goto_46
+
+    .line 189
+    :catchall_45
+    move-exception p1
+
+    .line 192
+    :goto_46
+    if-eqz p0, :cond_4e
+
+    .line 194
+    :try_start_48
+    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
+    :try_end_4b
+    .catchall {:try_start_48 .. :try_end_4b} :catchall_4c
+
+    .line 196
+    :goto_4b
+    goto :goto_4e
+
+    .line 195
+    :catchall_4c
+    move-exception p0
+
+    goto :goto_4b
+
+    .line 199
+    :cond_4e
+    :goto_4e
     return-void
 
-    .line 175
-    :catchall_2f
+    .line 186
+    :catchall_4f
     move-exception p2
 
     move-object v0, p1
 
-    goto :goto_3e
+    goto :goto_5e
 
-    :catchall_32
+    :catchall_52
     move-exception p2
 
-    goto :goto_3e
+    goto :goto_5e
 
-    .line 165
-    :cond_34
-    :try_start_34
+    .line 176
+    :cond_54
+    :try_start_54
     new-instance p1, Ljava/io/IOException;
 
     const-string p2, "\u8bfb\u4e0d\u5230\u4e0b\u8f7d\u597d\u7684\u6587\u4ef6"
@@ -266,52 +314,52 @@
     invoke-direct {p1, p2}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p1
-    :try_end_3c
-    .catchall {:try_start_34 .. :try_end_3c} :catchall_32
+    :try_end_5c
+    .catchall {:try_start_54 .. :try_end_5c} :catchall_52
 
-    .line 175
-    :catchall_3c
+    .line 186
+    :catchall_5c
     move-exception p2
 
     move-object p0, v0
 
-    :goto_3e
-    if-eqz v0, :cond_45
+    :goto_5e
+    if-eqz v0, :cond_65
 
-    .line 177
-    :try_start_40
+    .line 188
+    :try_start_60
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
-    :try_end_43
-    .catchall {:try_start_40 .. :try_end_43} :catchall_44
+    :try_end_63
+    .catchall {:try_start_60 .. :try_end_63} :catchall_64
 
-    .line 179
-    goto :goto_45
+    .line 190
+    goto :goto_65
 
-    .line 178
-    :catchall_44
+    .line 189
+    :catchall_64
     move-exception p1
 
-    .line 181
-    :cond_45
-    :goto_45
-    if-eqz p0, :cond_4c
+    .line 192
+    :cond_65
+    :goto_65
+    if-eqz p0, :cond_6c
 
-    .line 183
-    :try_start_47
+    .line 194
+    :try_start_67
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
-    :try_end_4a
-    .catchall {:try_start_47 .. :try_end_4a} :catchall_4b
+    :try_end_6a
+    .catchall {:try_start_67 .. :try_end_6a} :catchall_6b
 
-    .line 185
-    goto :goto_4c
+    .line 196
+    goto :goto_6c
 
-    .line 184
-    :catchall_4b
+    .line 195
+    :catchall_6b
     move-exception p0
 
-    .line 187
-    :cond_4c
-    :goto_4c
+    .line 198
+    :cond_6c
+    :goto_6c
     throw p2
 .end method
 
@@ -633,6 +681,127 @@
     return-object p0
 .end method
 
+.method private static realPath(Landroid/content/ContentResolver;Landroid/net/Uri;)Ljava/lang/String;
+    .registers 11
+
+    .line 203
+    nop
+
+    .line 205
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    :try_start_3
+    new-array v4, v0, [Ljava/lang/String;
+
+    const-string v0, "_data"
+
+    const/4 v8, 0x0
+
+    aput-object v0, v4, v8
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    move-object v2, p0
+
+    move-object v3, p1
+
+    invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+
+    move-result-object p0
+    :try_end_13
+    .catchall {:try_start_3 .. :try_end_13} :catchall_2f
+
+    .line 206
+    if-eqz p0, :cond_29
+
+    :try_start_15
+    invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_29
+
+    .line 207
+    invoke-interface {p0, v8}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+
+    move-result-object p1
+    :try_end_1f
+    .catchall {:try_start_15 .. :try_end_1f} :catchall_27
+
+    .line 211
+    if-eqz p0, :cond_26
+
+    .line 213
+    :try_start_21
+    invoke-interface {p0}, Landroid/database/Cursor;->close()V
+    :try_end_24
+    .catchall {:try_start_21 .. :try_end_24} :catchall_25
+
+    .line 215
+    goto :goto_26
+
+    .line 214
+    :catchall_25
+    move-exception p0
+
+    .line 207
+    :cond_26
+    :goto_26
+    return-object p1
+
+    .line 209
+    :catchall_27
+    move-exception p1
+
+    goto :goto_31
+
+    .line 211
+    :cond_29
+    if-eqz p0, :cond_39
+
+    .line 213
+    :try_start_2b
+    invoke-interface {p0}, Landroid/database/Cursor;->close()V
+
+    goto :goto_36
+
+    .line 209
+    :catchall_2f
+    move-exception p0
+
+    move-object p0, v1
+
+    .line 211
+    :goto_31
+    if-eqz p0, :cond_39
+
+    .line 213
+    invoke-interface {p0}, Landroid/database/Cursor;->close()V
+    :try_end_36
+    .catchall {:try_start_2b .. :try_end_36} :catchall_37
+
+    .line 215
+    :goto_36
+    goto :goto_39
+
+    .line 214
+    :catchall_37
+    move-exception p0
+
+    goto :goto_36
+
+    .line 218
+    :cond_39
+    :goto_39
+    return-object v1
+.end method
+
 .method static refresh(Landroid/app/Activity;)V
     .registers 5
 
@@ -788,7 +957,7 @@
 .method static toast(Landroid/app/Activity;Ljava/lang/String;)V
     .registers 3
 
-    .line 192
+    .line 223
     const/4 v0, 0x1
 
     :try_start_1
@@ -800,14 +969,14 @@
     :try_end_8
     .catchall {:try_start_1 .. :try_end_8} :catchall_9
 
-    .line 194
+    .line 225
     goto :goto_a
 
-    .line 193
+    .line 224
     :catchall_9
     move-exception p0
 
-    .line 195
+    .line 226
     :goto_a
     return-void
 .end method

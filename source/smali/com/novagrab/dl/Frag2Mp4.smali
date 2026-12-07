@@ -473,7 +473,7 @@
     invoke-direct {v0, v1, v2}, Ljava/io/RandomAccessFile;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 398
-    const/high16 v1, 0x100000
+    const/high16 v1, 0x400000
 
     :try_start_0
     new-array v2, v1, [B

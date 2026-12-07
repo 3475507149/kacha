@@ -844,7 +844,7 @@
 
     invoke-direct {v14, v1, v3}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    const/high16 v0, 0x20000
+    const/high16 v0, 0x100000
 
     new-array v0, v0, [B
     :try_end_0
@@ -1195,7 +1195,7 @@
 
     if-lez v1, :cond_a
 
-    const-wide/32 v5, 0x20000
+    const-wide/32 v5, 0x100000
 
     .line 151
     invoke-static {v5, v6, v3, v4}, Ljava/lang/Math;->min(JJ)J

@@ -281,11 +281,183 @@
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setEnabled(Z)V
 
     .line 178
-    iget-object p0, p0, Lcom/novagrab/ui/MainActivity;->btnParse:Landroid/widget/Button;
+    iget-object v0, p0, Lcom/novagrab/ui/MainActivity;->btnParse:Landroid/widget/Button;
 
-    const/high16 v0, 0x7f050000
+    const/high16 v1, 0x7f050000
 
-    invoke-virtual {p0, v0}, Landroid/widget/Button;->setText(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(I)V
+
+    # 解析一结束就把「正在解析」那张卡收起来（出错时后续 showStatus 会再打开）
+    iget-object v0, p0, Lcom/novagrab/ui/MainActivity;->statusBox:Landroid/widget/LinearLayout;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/novagrab/ui/MainActivity;->statusTitle:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_done
+
+    const-string v1, ""
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_done
+    iget-object v0, p0, Lcom/novagrab/ui/MainActivity;->statusDetail:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_ret
+
+    const-string v1, ""
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_ret
+    return-void
+.end method
+
+.method private addClear()V
+    .locals 10
+
+    iget-object v0, p0, Lcom/novagrab/ui/MainActivity;->input:Landroid/widget/EditText;
+
+    if-nez v0, :cond_a
+
+    return-void
+
+    :cond_a
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    instance-of v2, v1, Landroid/view/ViewGroup;
+
+    if-nez v2, :cond_b
+
+    return-void
+
+    :cond_b
+    check-cast v1, Landroid/view/ViewGroup;
+
+    # 密度换算：v6=34dp  v7=15dp(输入框原内边距)  v9=7dp(外边距)
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v3, 0x42080000
+
+    mul-float/2addr v3, v2
+
+    const/high16 v4, 0x3f000000
+
+    add-float/2addr v3, v4
+
+    float-to-int v6, v3
+
+    const/high16 v3, 0x41700000
+
+    mul-float/2addr v3, v2
+
+    add-float/2addr v3, v4
+
+    float-to-int v7, v3
+
+    const/high16 v3, 0x40e00000
+
+    mul-float/2addr v3, v2
+
+    add-float/2addr v3, v4
+
+    float-to-int v9, v3
+
+    add-int v8, v7, v6
+
+    # 右边留出 ✕ 的地盘，正文不会钻到它下面
+    invoke-virtual {v0, v7, v7, v8, v7}, Landroid/view/View;->setPadding(IIII)V
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+
+    move-result v3
+
+    new-instance v4, Landroid/widget/FrameLayout;
+
+    invoke-direct {v4, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v4, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v5, -0x1
+
+    const/4 v10, -0x2
+
+    invoke-direct {v2, v5, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v4, v0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    # ✕ 本体
+    new-instance v5, Landroid/widget/TextView;
+
+    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    const-string v2, "\u2715"
+
+    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v2, 0x41800000
+
+    const/4 v10, 0x0
+
+    invoke-virtual {v5, v10, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    const v2, -0x565c3c
+
+    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/16 v2, 0x11
+
+    invoke-virtual {v5, v2}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/16 v2, 0x0
+
+    invoke-virtual {v5, v2, v2, v2, v2}, Landroid/view/View;->setPadding(IIII)V
+
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    const v10, 0x800035
+
+    invoke-direct {v2, v6, v6, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    iput v9, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    iput v9, v2, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
+
+    invoke-virtual {v4, v5, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    new-instance v2, Lcom/novagrab/ui/ClearInput;
+
+    invoke-direct {v2, v0, v5}, Lcom/novagrab/ui/ClearInput;-><init>(Landroid/widget/EditText;Landroid/view/View;)V
+
+    invoke-virtual {v5, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    const/16 v10, 0x8
+
+    invoke-virtual {v5, v10}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v1, v4, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
 
     return-void
 .end method
@@ -1506,6 +1678,8 @@
     check-cast p1, Landroid/widget/Button;
 
     iput-object p1, p0, Lcom/novagrab/ui/MainActivity;->btnRetry:Landroid/widget/Button;
+
+    invoke-direct {p0}, Lcom/novagrab/ui/MainActivity;->addClear()V
 
     const p1, 0x7f030006
 
