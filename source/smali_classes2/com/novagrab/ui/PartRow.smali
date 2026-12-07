@@ -252,7 +252,7 @@
 
     if-nez v3, :cond_3c
 
-    const/4 v6, 0x0
+    move v6, v5
 
     goto :goto_40
 
@@ -395,7 +395,7 @@
     :cond_a8
     move-object v10, v2
 
-    const/4 v8, -0x1
+    move v8, v9
 
     :cond_aa
     :goto_aa
@@ -516,7 +516,7 @@
 
     if-le v0, v11, :cond_106
 
-    const/4 v8, 0x2
+    move v8, v11
 
     goto :goto_10b
 
@@ -794,7 +794,7 @@
     .line 168
     if-ne v5, v4, :cond_1f5
 
-    const/4 v9, 0x1
+    move v9, v7
 
     goto :goto_1f6
 
@@ -883,11 +883,11 @@
     .line 153
     move v0, v5
 
+    move v14, v11
+
     const/4 v9, -0x1
 
     const/4 v11, 0x2
-
-    const/4 v14, -0x2
 
     const/high16 v15, 0x41400000    # 12.0f
 
@@ -895,7 +895,7 @@
 
     .line 184
     :cond_241
-    const/4 v11, -0x2
+    move v11, v14
 
     const/4 v14, 0x6
 
@@ -1179,7 +1179,7 @@
     .line 421
     int-to-float p1, p1
 
-    mul-float p0, p0, p1
+    mul-float/2addr p0, p1
 
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
@@ -1415,7 +1415,7 @@
 .end method
 
 .method private static grab(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/Object;
-    .registers 15
+    .registers 14
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -1480,155 +1480,151 @@
     move-result-object v0
 
     .line 293
-    const/4 v7, 0x1
+    const-class v7, Landroid/content/Context;
 
-    new-array v8, v7, [Ljava/lang/Class;
+    filled-new-array {v7}, [Ljava/lang/Class;
 
-    const-class v9, Landroid/content/Context;
+    move-result-object v7
 
-    aput-object v9, v8, v6
+    const-string v8, "get"
 
-    const-string v9, "get"
+    invoke-virtual {v1, v8, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    invoke-virtual {v1, v9, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    move-result-object v7
 
-    move-result-object v8
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    new-array v10, v7, [Ljava/lang/Object;
+    move-result-object v9
 
-    aput-object p0, v10, v6
+    const/4 v10, 0x0
 
-    const/4 v11, 0x0
+    invoke-virtual {v7, v10, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v8, v11, v10}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v8
+    move-result-object v7
 
     .line 294
-    const-string v10, "creds"
+    const-string v9, "creds"
 
-    new-array v12, v6, [Ljava/lang/Class;
+    new-array v11, v6, [Ljava/lang/Class;
 
-    invoke-virtual {v1, v10, v12}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v9, v11}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    new-array v10, v6, [Ljava/lang/Object;
+    new-array v9, v6, [Ljava/lang/Object;
 
-    invoke-virtual {v1, v8, v10}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v7, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     .line 295
-    new-array v8, v7, [Ljava/lang/Class;
+    const-class v7, Landroid/content/Context;
 
-    const-class v10, Landroid/content/Context;
+    filled-new-array {v7}, [Ljava/lang/Class;
 
-    aput-object v10, v8, v6
+    move-result-object v7
 
-    invoke-virtual {v2, v9, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v2, v8, v7}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v8
+    move-result-object v7
 
-    new-array v9, v7, [Ljava/lang/Object;
+    filled-new-array {p0}, [Ljava/lang/Object;
 
-    aput-object p0, v9, v6
+    move-result-object p0
 
-    invoke-virtual {v8, v11, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v7, v10, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     .line 296
-    const-string v8, "buvid"
+    const-string v7, "buvid"
 
-    new-array v9, v6, [Ljava/lang/Class;
+    new-array v8, v6, [Ljava/lang/Class;
 
-    invoke-virtual {v2, v8, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v2, v7, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v2
 
-    new-array v8, v6, [Ljava/lang/Object;
+    new-array v7, v6, [Ljava/lang/Object;
 
-    invoke-virtual {v2, p0, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, p0, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     .line 298
-    const/4 v2, 0x3
+    const-class v2, Ljava/lang/String;
 
-    new-array v8, v2, [Ljava/lang/Class;
+    filled-new-array {v3, v4, v2}, [Ljava/lang/Class;
 
-    aput-object v3, v8, v6
-
-    aput-object v4, v8, v7
-
-    const-class v3, Ljava/lang/String;
-
-    const/4 v4, 0x2
-
-    aput-object v3, v8, v4
+    move-result-object v2
 
     .line 299
-    invoke-virtual {v5, v8}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    invoke-virtual {v5, v2}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
-    move-result-object v3
+    move-result-object v2
 
-    new-array v2, v2, [Ljava/lang/Object;
+    const/4 v3, 0x3
 
-    aput-object v0, v2, v6
+    new-array v3, v3, [Ljava/lang/Object;
 
-    aput-object v1, v2, v7
+    aput-object v0, v3, v6
+
+    const/4 v0, 0x1
+
+    aput-object v1, v3, v0
 
     .line 300
-    if-nez p0, :cond_8f
+    if-nez p0, :cond_8a
 
     const-string p0, ""
 
-    :cond_8f
-    aput-object p0, v2, v4
+    :cond_8a
+    const/4 v1, 0x2
 
-    invoke-virtual {v3, v2}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+    aput-object p0, v3, v1
+
+    invoke-virtual {v2, v3}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     .line 302
-    :try_start_95
-    const-string v0, "grab"
+    :try_start_91
+    const-string v2, "grab"
 
-    new-array v1, v4, [Ljava/lang/Class;
+    new-array v3, v1, [Ljava/lang/Class;
 
-    const-class v2, Ljava/lang/String;
+    const-class v4, Ljava/lang/String;
 
-    aput-object v2, v1, v6
+    aput-object v4, v3, v6
 
-    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    sget-object v4, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
-    aput-object v2, v1, v7
+    aput-object v4, v3, v0
 
-    invoke-virtual {v5, v0, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v0
+    move-result-object v2
 
-    new-array v1, v4, [Ljava/lang/Object;
+    new-array v1, v1, [Ljava/lang/Object;
 
     aput-object p1, v1, v6
 
     sget-object p1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    aput-object p1, v1, v7
+    aput-object p1, v1, v0
 
     .line 303
-    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
-    :try_end_b1
-    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_95 .. :try_end_b1} :catch_b2
+    :try_end_ad
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_91 .. :try_end_ad} :catch_ae
 
     .line 302
     return-object p0
 
     .line 304
-    :catch_b2
+    :catch_ae
     move-exception p0
 
     .line 305
@@ -1636,20 +1632,20 @@
 
     move-result-object p1
 
-    if-nez p1, :cond_ba
+    if-nez p1, :cond_b6
 
-    goto :goto_be
+    goto :goto_ba
 
-    :cond_ba
+    :cond_b6
     invoke-virtual {p0}, Ljava/lang/reflect/InvocationTargetException;->getCause()Ljava/lang/Throwable;
 
     move-result-object p0
 
     .line 306
-    :goto_be
+    :goto_ba
     instance-of p1, p0, Ljava/lang/Exception;
 
-    if-eqz p1, :cond_c5
+    if-eqz p1, :cond_c1
 
     .line 307
     check-cast p0, Ljava/lang/Exception;
@@ -1657,7 +1653,7 @@
     throw p0
 
     .line 309
-    :cond_c5
+    :cond_c1
     new-instance p1, Ljava/lang/RuntimeException;
 
     invoke-direct {p1, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V

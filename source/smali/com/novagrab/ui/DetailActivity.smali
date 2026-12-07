@@ -2311,6 +2311,8 @@
 
     invoke-static {p0}, Lcom/novagrab/ui/PartRow;->attach(Landroid/app/Activity;)V
 
+    invoke-static {p0}, Lcom/kacha/dest/Hook;->attach(Landroid/app/Activity;)V
+
     .line 215
     iget-object v0, p0, Lcom/novagrab/ui/DetailActivity;->result:Lcom/novagrab/core/GrabResult;
 
@@ -4692,7 +4694,10 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v4, "\u5c06\u4fdd\u5b58\u5230 Download/Kacha/"
+    # 存到哪：前缀跟着用户选的目录走（没选就是 Download/Kacha/）
+    invoke-static {p0}, Lcom/kacha/dest/Saver;->prefix(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v4
 
     invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -4863,5 +4868,23 @@
     invoke-direct {p0}, Lcom/novagrab/ui/DetailActivity;->reparse()V
 
     :cond_0
+    return-void
+.end method
+
+# 存到哪：系统文件管理器选目录的结果从这里回来
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 1
+
+    invoke-static {p0, p1, p2, p3}, Lcom/kacha/dest/Saver;->onResult(Landroid/app/Activity;IILandroid/content/Intent;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+
     return-void
 .end method

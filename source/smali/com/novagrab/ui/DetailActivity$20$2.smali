@@ -55,6 +55,17 @@
 .method public run()V
     .locals 3
 
+    # 存到哪：用户选过别的目录就把文件复制过去（没有就什么都不做）
+    iget-object v0, p0, Lcom/novagrab/ui/DetailActivity$20$2;->this$1:Lcom/novagrab/ui/DetailActivity$20;
+
+    iget-object v0, v0, Lcom/novagrab/ui/DetailActivity$20;->this$0:Lcom/novagrab/ui/DetailActivity;
+
+    iget-object v1, p0, Lcom/novagrab/ui/DetailActivity$20$2;->val$uri:Landroid/net/Uri;
+
+    iget-object v2, p0, Lcom/novagrab/ui/DetailActivity$20$2;->val$name:Ljava/lang/String;
+
+    invoke-static {v0, v1, v2}, Lcom/kacha/dest/Saver;->onDone(Landroid/app/Activity;Landroid/net/Uri;Ljava/lang/String;)V
+
     .line 647
     iget-object v0, p0, Lcom/novagrab/ui/DetailActivity$20$2;->this$1:Lcom/novagrab/ui/DetailActivity$20;
 
@@ -194,7 +205,9 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "\u5df2\u4fdd\u5b58\u5230 Download/Kacha/"
+    invoke-static {v0}, Lcom/kacha/dest/Saver;->donePrefix(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
