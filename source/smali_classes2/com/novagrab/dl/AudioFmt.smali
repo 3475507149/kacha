@@ -1470,7 +1470,7 @@
     .line 84
     :cond_18
     :goto_18
-    const-string v0, "\u8f6c\u6362\u97f3\u9891\u683c\u5f0f"
+    const-string v0, "\u8f6c\u6362\u683c\u5f0f"
 
     return-object v0
 .end method

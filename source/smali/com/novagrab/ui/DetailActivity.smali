@@ -3398,119 +3398,28 @@
     invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :cond_1
+    # 只显示速度；速度为 0（比如已经进入转换/写入阶段）就不显示这一行，
+    # 不再显示「剩余」和时间估算了
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->speedBps()J
+
+    move-result-wide v15
+
+    const-wide/16 v17, 0x0
+
+    cmp-long v7, v15, v17
+
+    if-lez v7, :cond_5        # if-lez = 小于等于 0 才跳
+
     const-string v7, "\n\u901f\u5ea6 "
 
     .line 693
     invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->overall()Lcom/novagrab/core/Progress;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Lcom/novagrab/core/Progress;->speedText()Ljava/lang/String;
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->speedText()Ljava/lang/String;
 
     move-result-object v7
 
     invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v7, "   \u5269\u4f59 "
-
-    .line 694
-    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->overall()Lcom/novagrab/core/Progress;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Lcom/novagrab/core/Progress;->etaText()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-wide/16 v11, 0x0
-
-    cmp-long v7, v1, v11
-
-    const-string v11, "%"
-
-    const-wide/16 v12, 0x1
-
-    const-string v14, "\u2014"
-
-    if-lez v7, :cond_3
-
-    const-string v15, "\n\u89c6\u9891\u8f68 "
-
-    .line 695
-    invoke-virtual {v8, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    if-lez v7, :cond_2
-
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    mul-long/2addr v3, v9
-
-    invoke-static {v12, v13, v1, v2}, Ljava/lang/Math;->max(JJ)J
-
-    move-result-wide v1
-
-    div-long/2addr v3, v1
-
-    invoke-virtual {v7, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :goto_1
-
-    :cond_2
-    move-object v1, v14
-
-    :goto_1
-    invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    :cond_3
-    const-wide/16 v1, 0x0
-
-    cmp-long v1, v5, v1
-
-    if-lez v1, :cond_5
-
-    const-string v2, "   \u97f3\u9891\u8f68 "
-
-    .line 696
-    invoke-virtual {v8, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    if-lez v1, :cond_4
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    mul-long v2, v18, v9
-
-    invoke-static {v12, v13, v5, v6}, Ljava/lang/Math;->max(JJ)J
-
-    move-result-wide v4
-
-    div-long/2addr v2, v4
-
-    invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v14
-
-    :cond_4
-    invoke-virtual {v8, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 697
     :cond_5
@@ -3526,46 +3435,6 @@
 
     .line 698
     :cond_6
-    # 诊断：把速度/剩余/阶段写进 diag，用来查「速度 —」到底是 0 还是没算
-    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->overall()Lcom/novagrab/core/Progress;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lcom/novagrab/core/Progress;->speedBps()J
-
-    move-result-wide v2
-
-    const-string v1, "spd"
-
-    invoke-static {v1, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
-
-    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->overall()Lcom/novagrab/core/Progress;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lcom/novagrab/core/Progress;->etaMs()J
-
-    move-result-wide v2
-
-    const-string v1, "eta"
-
-    invoke-static {v1, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
-
-    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->stagePct()I
-
-    move-result v2
-
-    int-to-long v2, v2
-
-    const-string v1, "stg"
-
-    invoke-static {v1, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
-
-    # 卡片最后一行带上版本号，装没装上新包一眼能看出来
-    const-string v1, "\n\u7248\u672c v5.7.8"
-
-    invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
     iget-object v1, v0, Lcom/novagrab/ui/DetailActivity;->pgDetail:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
