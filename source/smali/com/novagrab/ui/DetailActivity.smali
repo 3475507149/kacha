@@ -4875,7 +4875,7 @@
 .method protected onActivityResult(IILandroid/content/Intent;)V
     .locals 1
 
-    invoke-static {p0, p1, p2, p3}, Lcom/kacha/dest/Saver;->onResult(Landroid/app/Activity;IILandroid/content/Intent;)Z
+    invoke-static {p0, p1, p2, p3}, Lcom/kacha/pick/Picker;->onActivityResult(Landroid/app/Activity;IILandroid/content/Intent;)Z
 
     move-result v0
 
@@ -4885,6 +4885,23 @@
 
     :cond_0
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method public onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+    .locals 1
+
+    invoke-static {p0, p1, p3}, Lcom/kacha/pick/Picker;->onPermissionResult(Landroid/app/Activity;I[I)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onRequestPermissionsResult(I[Ljava/lang/String;[I)V
 
     return-void
 .end method

@@ -22,20 +22,24 @@
 
 .field final synthetic val$ferr:Ljava/lang/String;
 
+.field final synthetic val$fout:Ljava/io/File;
+
 
 # direct methods
-.method constructor <init>(Lcom/kacha/dest/Saver$1;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Lcom/kacha/dest/Saver$1;Ljava/lang/String;Ljava/io/File;)V
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 156
+    .line 124
     iput-object p1, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
 
     iput-object p2, p0, Lcom/kacha/dest/Saver$1$1;->val$ferr:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/kacha/dest/Saver$1$1;->val$fout:Ljava/io/File;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,12 +51,12 @@
 .method public run()V
     .registers 4
 
-    .line 158
+    .line 126
     iget-object v0, p0, Lcom/kacha/dest/Saver$1$1;->val$ferr:Ljava/lang/String;
 
-    if-eqz v0, :cond_35
+    if-eqz v0, :cond_27
 
-    .line 159
+    .line 127
     iget-object v0, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
 
     iget-object v0, v0, Lcom/kacha/dest/Saver$1;->val$act:Landroid/app/Activity;
@@ -61,21 +65,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\u590d\u5236\u5230 "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget-object v2, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
-
-    iget-object v2, v2, Lcom/kacha/dest/Saver$1;->val$label:Ljava/lang/String;
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " \u5931\u8d25\uff1a"
+    const-string v2, "\u590d\u5236\u5931\u8d25\uff1a"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -99,12 +89,12 @@
 
     invoke-static {v0, v1}, Lcom/kacha/dest/Saver;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
-    .line 161
+    .line 128
     return-void
 
-    .line 164
-    :cond_35
-    :try_start_35
+    .line 131
+    :cond_27
+    :try_start_27
     iget-object v0, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
 
     iget-object v0, v0, Lcom/kacha/dest/Saver$1;->val$act:Landroid/app/Activity;
@@ -120,18 +110,18 @@
     const/4 v2, 0x0
 
     invoke-virtual {v0, v1, v2, v2}, Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
-    :try_end_45
-    .catchall {:try_start_35 .. :try_end_45} :catchall_46
+    :try_end_37
+    .catchall {:try_start_27 .. :try_end_37} :catchall_38
 
-    .line 166
-    goto :goto_47
+    .line 133
+    goto :goto_39
 
-    .line 165
-    :catchall_46
+    .line 132
+    :catchall_38
     move-exception v0
 
-    .line 167
-    :goto_47
+    .line 134
+    :goto_39
     iget-object v0, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
 
     iget-object v0, v0, Lcom/kacha/dest/Saver$1;->val$act:Landroid/app/Activity;
@@ -146,23 +136,11 @@
 
     move-result-object v1
 
-    iget-object v2, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
+    iget-object v2, p0, Lcom/kacha/dest/Saver$1$1;->val$fout:Ljava/io/File;
 
-    iget-object v2, v2, Lcom/kacha/dest/Saver$1;->val$label:Ljava/lang/String;
+    invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, "/"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget-object v2, p0, Lcom/kacha/dest/Saver$1$1;->this$0:Lcom/kacha/dest/Saver$1;
-
-    iget-object v2, v2, Lcom/kacha/dest/Saver$1;->val$name:Ljava/lang/String;
+    move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -174,6 +152,6 @@
 
     invoke-static {v0, v1}, Lcom/kacha/dest/Saver;->toast(Landroid/app/Activity;Ljava/lang/String;)V
 
-    .line 168
+    .line 135
     return-void
 .end method

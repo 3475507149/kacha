@@ -22,6 +22,14 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "build"))
 import axml  # noqa: E402
+import axmlperm  # noqa: E402
+
+# 内置文件管理器要用到存储权限；基线清单里一条都没有，只能往二进制清单里插。
+PERMS = [
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.MANAGE_EXTERNAL_STORAGE",
+]
 
 BASE_APK = os.path.join(ROOT, "Kacha-5.2.5.apk")
 SMALI_JAR = os.environ.get("SMALI_JAR", "/root/smali.jar")
@@ -101,6 +109,7 @@ def main():
     base = zipfile.ZipFile(BASE_APK)
     manifest = axml.patch_manifest_bytes(base.read("AndroidManifest.xml"),
                                          a.version_code, a.version_name)
+    manifest = axmlperm.add_permissions(manifest, PERMS)
     base.close()
 
     unsigned = os.path.join(tmp, "unsigned.apk")
