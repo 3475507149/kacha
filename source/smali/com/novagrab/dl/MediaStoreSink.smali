@@ -558,7 +558,7 @@
 
     sget v4, Lcom/novagrab/dl/MediaStoreSink;->pbarPct:I
 
-    if-ne v4, v2, :ret
+    if-eq v4, v2, :ret
 
     sput v2, Lcom/novagrab/dl/MediaStoreSink;->pbarPct:I
 

@@ -3350,21 +3350,15 @@
 
     move-result v8
 
-    if-ltz v8, :stage_on
+    if-ltz v8, :stage_off      # if-ltz = 小于 0 才跳：-1 表示没有阶段进度，跳过
 
-    goto :stage_off
-
-    :stage_on
     move v7, v8
 
     const/4 v15, 0x0
 
     :stage_off
-    if-gez v7, :pct_zero
+    if-gez v7, :pct_ok         # if-gez = 大于等于 0 才跳：负数兜底归零
 
-    goto :pct_ok
-
-    :pct_zero
     const/4 v7, 0x0
 
     :pct_ok
@@ -3532,8 +3526,43 @@
 
     .line 698
     :cond_6
+    # 诊断：把速度/剩余/阶段写进 diag，用来查「速度 —」到底是 0 还是没算
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->overall()Lcom/novagrab/core/Progress;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lcom/novagrab/core/Progress;->speedBps()J
+
+    move-result-wide v2
+
+    const-string v1, "spd"
+
+    invoke-static {v1, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
+
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->overall()Lcom/novagrab/core/Progress;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lcom/novagrab/core/Progress;->etaMs()J
+
+    move-result-wide v2
+
+    const-string v1, "eta"
+
+    invoke-static {v1, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
+
+    invoke-virtual/range {p1 .. p1}, Lcom/novagrab/dl/Downloader;->stagePct()I
+
+    move-result v2
+
+    int-to-long v2, v2
+
+    const-string v1, "stg"
+
+    invoke-static {v1, v2, v3}, Lcom/novagrab/Diag;->dl(Ljava/lang/String;J)V
+
     # 卡片最后一行带上版本号，装没装上新包一眼能看出来
-    const-string v1, "\n\u7248\u672c v5.7.7"
+    const-string v1, "\n\u7248\u672c v5.7.8"
 
     invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

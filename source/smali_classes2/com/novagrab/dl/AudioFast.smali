@@ -613,7 +613,7 @@
 
     sget v1, Lcom/novagrab/dl/AudioFast;->lastPct:I
 
-    if-ne v1, v0, :done
+    if-eq v1, v0, :done
 
     sput v0, Lcom/novagrab/dl/AudioFast;->lastPct:I
 
@@ -669,7 +669,7 @@
 
     sget v2, Lcom/novagrab/dl/AudioFast;->lastPct:I
 
-    if-ne v2, v5, :tick_done
+    if-eq v2, v5, :tick_done
 
     sput v5, Lcom/novagrab/dl/AudioFast;->lastPct:I
 
